@@ -1,0 +1,1706 @@
+import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+/**
+ * Seed script for slotwire.dev and slottd.dev content in local Miniflare D1 SQLite.
+ * Run from websites-cms:
+ *   node --experimental-strip-types scripts/seed-slotwire-slottd-sites.ts
+ */
+
+interface SeedRecord {
+  id: string;
+  site_id: 'slotwire.dev' | 'slottd.dev';
+  collection: string;
+  slug: string;
+  title: string;
+  data: Record<string, any>;
+}
+
+const records: SeedRecord[] = [
+  // =========================================================================
+  // SLOTWIRE.DEV
+  // =========================================================================
+  {
+    id: 'sw_settings_main',
+    site_id: 'slotwire.dev',
+    collection: 'site_settings',
+    slug: 'default',
+    title: 'SlotWire Site Settings',
+    data: {
+      title: 'SlotWire Site Settings',
+      slug: 'default',
+      siteTitle: 'SlotWire',
+      tagline: 'Define your slots, wire them up.',
+      defaultMetaDescription:
+        'End the Headless Disconnect in Astro. SlotWire brings 2-way Zod schema contracts, design-first semantic archetypes, content transformers, build-time validation, and visual in-situ editing with 0 KB production JS.',
+      githubUrl: 'https://github.com/bmoelk/slotwire',
+      copyrightText: 'MIT License © BrainEndeavor',
+    },
+  },
+  {
+    id: 'sw_page_home',
+    site_id: 'slotwire.dev',
+    collection: 'pages',
+    slug: 'home',
+    title: 'SlotWire — Built for Astro, Connected to Any Headless CMS',
+    data: {
+      title: 'SlotWire — Built for Astro, Connected to Any Headless CMS',
+      slug: 'home',
+      badgeText: 'ASTRO-NATIVE CMS CONTRACT BRIDGE',
+      subtitle: '2-way Zod schema contracts, transformers, and visual in-situ editing with 0 KB production JS.',
+      description: 'End the Headless Disconnect in Astro with fail-fast contracts and semantic archetypes.',
+      content: 'SlotWire bridges Astro frontends and Headless CMS backends without runtime bloat.',
+      template: 'standard',
+    },
+  },
+
+  // ── slotwire.dev: page_sections ───────────────────────────────────────────
+  {
+    id: 'sw_sec_hero',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-hero',
+    title: 'Visual Context for Any Headless CMS',
+    data: {
+      title: 'Visual Context for Any Headless CMS',
+      slug: 'home-hero',
+      pageSlug: 'home',
+      sectionKey: 'hero',
+      badgeText: '2-WAY CONTRACTS · CONTENT TRANSFORMERS · 0 KB PROD JS',
+      description:
+        'Give editors live visual context and keep your frontend and CMS permanently in sync. SlotWire pairs 2-way Zod contracts, content transformers, and in-situ Assist Mode with Astro’s static HTML speed and 0 KB production JS.',
+      primaryCtaText: 'Quick Start in Astro',
+      primaryCtaUrl: '#quickstart',
+      secondaryCtaText: 'Pair with SlottD CMS ↗',
+      secondaryCtaUrl: 'https://slottd.dev',
+      order: 10,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_why',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-why-slotwire',
+    title: 'Why SlotWire Exists: Closing the Headless Gap',
+    data: {
+      title: 'Why SlotWire Exists: Closing the Headless Gap',
+      slug: 'home-why-slotwire',
+      pageSlug: 'home',
+      sectionKey: 'why_slotwire',
+      badgeText: 'THE PROBLEM',
+      description:
+        'Astro gives teams unbeatable static performance and clean component boundaries, but pairing it with a traditional Headless CMS often triggers the "CMS Hangover": ad-hoc schemas, silent production breakages, and form-filling fatigue.',
+      order: 20,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_features',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-features',
+    title: 'Designed for Astro’s Zero-JS Architecture',
+    data: {
+      title: 'Designed for Astro’s Zero-JS Architecture',
+      slug: 'home-features',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'CORE CAPABILITIES',
+      description:
+        'SlotWire is strictly a Contract, Content Transformer, and Visual In-Situ Bridge — never a bloated ORM or client-side page builder. Astro owns data fetching and rendering; SlotWire enforces contracts and lights up visual editing on staging.',
+      order: 30,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_transformers',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-transformers',
+    title: 'Content Transformers: Turn Any Messy CMS Payload into Clean Astro Props',
+    data: {
+      title: 'Content Transformers: Turn Any Messy CMS Payload into Clean Astro Props',
+      slug: 'home-transformers',
+      pageSlug: 'home',
+      sectionKey: 'transformers',
+      badgeText: 'CONTENT TRANSFORMER PIPELINE (tx)',
+      description:
+        'Real-world CMS data is rarely clean — think WordPress shortcodes, Divi markup, Gutenberg comments, or nested Strapi v4 attributes. SlotWire’s built-in `tx` content transformer toolkit extracts, sanitizes, and shapes raw payloads before Zod validation ever runs.',
+      order: 40,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_wordpress',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-wordpress',
+    title: 'Decoupled WordPress Without Breaking Editorial Workflows',
+    data: {
+      title: 'Decoupled WordPress Without Breaking Editorial Workflows',
+      slug: 'home-wordpress',
+      pageSlug: 'home',
+      sectionKey: 'wordpress',
+      badgeText: 'DECOUPLED WORDPRESS APPROACH',
+      description:
+        'Keep editors inside familiar WordPress (Gutenberg, ACF Pro, Yoast/RankMath) while developers ship blazing-fast, zero-JS static Astro sites. SlotWire restores live Previews, eliminates ACF guesswork, sanitizes legacy shortcodes via content transformers, and guards builds against empty fields.',
+      order: 65,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_quickstart',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-quickstart',
+    title: 'Wire Up Astro in Five Minutes',
+    data: {
+      title: 'Wire Up Astro in Five Minutes',
+      slug: 'home-quickstart',
+      pageSlug: 'home',
+      sectionKey: 'quickstart',
+      badgeText: 'ASTRO INTEGRATION WORKFLOW',
+      description:
+        'Define your Zod contracts and content transformers in `slotwire.config.ts`, plug `astro-slotwire` into `astro.config.mjs`, wrap UI regions with `<SlotWire />`, and run `npx slotwire scan` in CI.',
+      order: 50,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_ecosystem',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-ecosystem',
+    title: 'Works with Any CMS — Engineered Natively with SlottD',
+    data: {
+      title: 'Works with Any CMS — Engineered Natively with SlottD',
+      slug: 'home-ecosystem',
+      pageSlug: 'home',
+      sectionKey: 'ecosystem',
+      badgeText: 'UNIVERSAL CMS ADAPTERS',
+      description:
+        'Use SlotWire with Directus, WordPress, Strapi, Payload, SonicJS, Keystatic, or Decap — or pair it with SlottD, the edge-native Cloudflare Workers micro-CMS built specifically as SlotWire’s native companion.',
+      order: 60,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_archetypes',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-archetypes',
+    title: 'Canonical Semantic Archetypes',
+    data: {
+      title: 'Canonical Semantic Archetypes',
+      slug: 'home-archetypes',
+      pageSlug: 'home',
+      sectionKey: 'archetypes',
+      badgeText: '@slotwire/core',
+      description: 'Standardized structural building blocks — zero schema guesswork for developers and AI coding agents.',
+      order: 35,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_slottd_spotlight',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-slottd-spotlight',
+    title: 'Pair SlotWire with SlottD for an Edge-Native CMS',
+    data: {
+      title: 'Pair SlotWire with SlottD for an Edge-Native CMS',
+      slug: 'home-slottd-spotlight',
+      pageSlug: 'home',
+      sectionKey: 'slottd_spotlight',
+      badgeText: 'Native Companion Micro-CMS',
+      description:
+        'Want a headless CMS engineered from day one for Astro + SlotWire? SlottD runs natively on Cloudflare Workers, D1, and R2 with Directus-compatible REST, Git-preserved releases, live slotwire_preview=true draft bypass, and pre-publish contract verification hooks.',
+      primaryCtaText: 'Explore slottd.dev',
+      primaryCtaUrl: 'https://slottd.dev',
+      order: 62,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_wordpress_callout',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-wordpress-callout',
+    title: 'How WordPress Slots Stay Clean & Portable',
+    data: {
+      title: 'How WordPress Slots Stay Clean & Portable',
+      slug: 'home-wordpress-callout',
+      pageSlug: 'home',
+      sectionKey: 'wordpress_callout',
+      badgeText: 'WP BOUNDARIES',
+      description:
+        'Editors wrap page sections in a lightweight [slotwire_slot key="hero"] shortcode or Gutenberg SlotWire Slot block. SlotWire’s tx.createSlotPipeline strips Divi/HTML noise into strict Astro props, restores native WP Preview via preview_post_link, and can export bounded pages as a clean ZIP ready for SlottD whenever you outgrow WordPress.',
+      order: 68,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_sec_faq',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'home-faq',
+    title: 'Frequently Asked Questions',
+    data: {
+      title: 'Frequently Asked Questions',
+      slug: 'home-faq',
+      pageSlug: 'home',
+      sectionKey: 'faq',
+      badgeText: 'ARCHITECTURE FAQ',
+      description: 'Key design boundaries, Astro integration details, and how SlotWire stays zero-overhead.',
+      order: 70,
+      enabled: true,
+    },
+  },
+
+  // ── slotwire.dev: feature_cards (hero_proof) ──────────────────────────────
+  {
+    id: 'sw_proof_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'proof-astro-native',
+    title: 'Astro 5 & 7',
+    data: { title: 'Astro 5 & 7', slug: 'proof-astro-native', pageSlug: 'home', sectionKey: 'hero_proof', order: 10 },
+  },
+  {
+    id: 'sw_proof_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'proof-zero-js',
+    title: '0 KB Production JS',
+    data: { title: '0 KB Production JS', slug: 'proof-zero-js', pageSlug: 'home', sectionKey: 'hero_proof', order: 20 },
+  },
+  {
+    id: 'sw_proof_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'proof-zod-tx',
+    title: 'Zod Contracts + Content Transformers',
+    data: { title: 'Zod Contracts + Content Transformers', slug: 'proof-zod-tx', pageSlug: 'home', sectionKey: 'hero_proof', order: 30 },
+  },
+  {
+    id: 'sw_proof_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'proof-fail-fast',
+    title: 'Fail-Fast Build Validation',
+    data: { title: 'Fail-Fast Build Validation', slug: 'proof-fail-fast', pageSlug: 'home', sectionKey: 'hero_proof', order: 40 },
+  },
+
+  // ── slotwire.dev: feature_cards (comparison) ──────────────────────────────
+  {
+    id: 'sw_cmp_model_first',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'cmp-model-first',
+    title: 'Traditional Headless (Model-First)',
+    data: {
+      title: 'Traditional Headless (Model-First)',
+      slug: 'cmp-model-first',
+      pageSlug: 'home',
+      sectionKey: 'comparison',
+      badgeText: 'model-first',
+      content: [
+        'Start in a blank CMS schema builder and invent ad-hoc tables per page',
+        'Hope frontend Astro components stay aligned with CMS field names',
+        'Editors fill disconnected forms with zero visual context',
+        'Ship heavy client-side visual page-builder JS bundles to production',
+      ].join('\n'),
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_cmp_design_first',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'cmp-design-first',
+    title: 'Astro + SlotWire (Design-First)',
+    data: {
+      title: 'Astro + SlotWire (Design-First)',
+      slug: 'cmp-design-first',
+      pageSlug: 'home',
+      sectionKey: 'comparison',
+      badgeText: 'design-first',
+      content: [
+        'Build clean Astro UI components first, backed by canonical Semantic Archetypes',
+        'Enforce 2-way Zod contracts at build time (slotwire scan) & pre-publish',
+        'Click any visual slot in Astro staging Assist Mode to jump straight to the CMS record',
+        'Astro owns data fetching & static HTML — SlotWire ships 0 KB JS to production',
+      ].join('\n'),
+      order: 20,
+    },
+  },
+
+  // ── slotwire.dev: feature_cards (archetypes) ──────────────────────────────
+  {
+    id: 'sw_arch_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-pages',
+    title: 'pages',
+    data: { title: 'pages', slug: 'arch-pages', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Top-level routes, SEO metadata & layout templates', order: 10 },
+  },
+  {
+    id: 'sw_arch_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-page-sections',
+    title: 'page_sections',
+    data: { title: 'page_sections', slug: 'arch-page-sections', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Composite (pageSlug + sectionKey) modular layout slots', order: 20 },
+  },
+  {
+    id: 'sw_arch_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-feature-cards',
+    title: 'feature_cards',
+    data: { title: 'feature_cards', slug: 'arch-feature-cards', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Responsive 1–4 col grids & bento tiles', order: 30 },
+  },
+  {
+    id: 'sw_arch_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-gallery',
+    title: 'gallery',
+    data: { title: 'gallery', slug: 'arch-gallery', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Universal media arrays & visual showcases', order: 40 },
+  },
+  {
+    id: 'sw_arch_5',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-endorsements',
+    title: 'endorsements',
+    data: { title: 'endorsements', slug: 'arch-endorsements', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Partner quotes, reviews & social proof', order: 50 },
+  },
+  {
+    id: 'sw_arch_6',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-qa-items',
+    title: 'qa_items',
+    data: { title: 'qa_items', slug: 'arch-qa-items', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Structured Q&A & Schema.org FAQPage pairs', order: 60 },
+  },
+  {
+    id: 'sw_arch_7',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-site-navigation',
+    title: 'site_navigation',
+    data: { title: 'site_navigation', slug: 'arch-site-navigation', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Typed header, dropdown & footer menus', order: 70 },
+  },
+  {
+    id: 'sw_arch_8',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'arch-authors',
+    title: 'authors',
+    data: { title: 'authors', slug: 'arch-authors', pageSlug: 'home', sectionKey: 'archetypes', summary: 'Normalized contributor & team profiles', order: 80 },
+  },
+
+  // ── slotwire.dev: feature_cards (transformer_cascade) ─────────────────────
+  {
+    id: 'sw_tx_cas_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-cascade-1',
+    title: '1. Slot-Level',
+    data: { title: '1. Slot-Level', slug: 'tx-cascade-1', pageSlug: 'home', sectionKey: 'transformer_cascade', summary: 'slot.transform(raw)', order: 10 },
+  },
+  {
+    id: 'sw_tx_cas_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-cascade-2',
+    title: '2. Slot Registry',
+    data: { title: '2. Slot Registry', slug: 'tx-cascade-2', pageSlug: 'home', sectionKey: 'transformer_cascade', summary: 'transformers[slotKey]', order: 20 },
+  },
+  {
+    id: 'sw_tx_cas_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-cascade-3',
+    title: '3. Collection Registry',
+    data: { title: '3. Collection Registry', slug: 'tx-cascade-3', pageSlug: 'home', sectionKey: 'transformer_cascade', summary: 'transformers[collection]', order: 30 },
+  },
+  {
+    id: 'sw_tx_cas_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-cascade-4',
+    title: '4. Provider Fallback',
+    data: { title: '4. Provider Fallback', slug: 'tx-cascade-4', pageSlug: 'home', sectionKey: 'transformer_cascade', summary: 'transformers[provider]', order: 40 },
+  },
+
+  // ── slotwire.dev: feature_cards (adapters) ────────────────────────────────
+  {
+    id: 'sw_adp_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-slottd',
+    title: 'SlottD',
+    data: { title: 'SlottD', slug: 'adapter-slottd', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Native Companion', linkUrl: 'https://slottd.dev', linkText: 'slottd.dev', order: 10 },
+  },
+  {
+    id: 'sw_adp_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-directus',
+    title: 'Directus',
+    data: { title: 'Directus', slug: 'adapter-directus', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Built-in Adapter', order: 20 },
+  },
+  {
+    id: 'sw_adp_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-wordpress',
+    title: 'WordPress',
+    data: { title: 'WordPress', slug: 'adapter-wordpress', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Shortcodes + Gutenberg + tx', order: 30 },
+  },
+  {
+    id: 'sw_adp_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-sonicjs',
+    title: 'SonicJS',
+    data: { title: 'SonicJS', slug: 'adapter-sonicjs', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Cloudflare D1 Plugin', order: 40 },
+  },
+  {
+    id: 'sw_adp_5',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-strapi',
+    title: 'Strapi',
+    data: { title: 'Strapi', slug: 'adapter-strapi', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'v4/v5 Transformer Ready', order: 50 },
+  },
+  {
+    id: 'sw_adp_6',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-payload',
+    title: 'Payload CMS',
+    data: { title: 'Payload CMS', slug: 'adapter-payload', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Deep-Link Adapter', order: 60 },
+  },
+  {
+    id: 'sw_adp_7',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-keystatic',
+    title: 'Keystatic',
+    data: { title: 'Keystatic', slug: 'adapter-keystatic', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Git-Native Adapter', order: 70 },
+  },
+  {
+    id: 'sw_adp_8',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'adapter-decap',
+    title: 'Decap CMS',
+    data: { title: 'Decap CMS', slug: 'adapter-decap', pageSlug: 'home', sectionKey: 'adapters', badgeText: 'Deep-Link Adapter', order: 80 },
+  },
+
+  // ── slotwire.dev: feature_cards (why_slotwire) ────────────────────────────
+  {
+    id: 'sw_pain_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'pain-modeling-fatigue',
+    title: 'Content Modeling Fatigue',
+    data: {
+      title: 'Content Modeling Fatigue',
+      slug: 'pain-modeling-fatigue',
+      pageSlug: 'home',
+      sectionKey: 'why_slotwire',
+      badgeText: 'PROBLEM 01',
+      summary:
+        'Blank-canvas CMSs force developers and AI agents to invent fragmented, one-off tables per page (about_hero_v2, home_tiles) instead of reusing predictable structural archetypes.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_pain_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'pain-schema-drift',
+    title: 'Silent Schema Drift',
+    data: {
+      title: 'Silent Schema Drift',
+      slug: 'pain-schema-drift',
+      pageSlug: 'home',
+      sectionKey: 'why_slotwire',
+      badgeText: 'PROBLEM 02',
+      summary:
+        'When an editor renames, deletes, or omits a CMS field, Astro builds either crash mysteriously or ship blank sections to production with no pre-publish contract check.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_pain_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'pain-visual-disconnect',
+    title: 'Zero Visual In-Situ Context',
+    data: {
+      title: 'Zero Visual In-Situ Context',
+      slug: 'pain-visual-disconnect',
+      pageSlug: 'home',
+      sectionKey: 'why_slotwire',
+      badgeText: 'PROBLEM 03',
+      summary:
+        'Content creators stare at disconnected database forms with no way to see which Astro component or visual slot on the live page corresponds to which CMS record.',
+      order: 30,
+    },
+  },
+
+  // ── slotwire.dev: feature_cards (features) ────────────────────────────────
+  {
+    id: 'sw_feat_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-zod-contracts',
+    title: 'Fluent Zod Schema Contracts',
+    data: {
+      title: 'Fluent Zod Schema Contracts',
+      slug: 'feat-zod-contracts',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'CONTRACTS',
+      icon: '📐',
+      summary:
+        'Declare typed visual slots, singletons, collections, and reverse preview routes in a single `slotwire.config.ts` backed by Zod.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_feat_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-zero-js',
+    title: '0 KB Production Client JS',
+    data: {
+      title: '0 KB Production Client JS',
+      slug: 'feat-zero-js',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'ASTRO STATIC',
+      icon: '⚡',
+      summary:
+        'Production Astro builds compile to pure static HTML with inert `data-slotwire-*` tags. Staging SSR activates live draft previews and visual overlays.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_feat_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-assist-mode',
+    title: 'Visual In-Situ Assist Mode',
+    data: {
+      title: 'Visual In-Situ Assist Mode',
+      slug: 'feat-assist-mode',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'EXPERIENCE',
+      icon: '🎯',
+      summary:
+        'Mount `<AssistBubble />` in your Astro layout for live draft telemetry (Published / Draft Modified / New), slot highlights, and 1-click CMS deep-links.',
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_feat_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-build-validation',
+    title: 'Fail-Fast Build & Pre-Publish Gates',
+    data: {
+      title: 'Fail-Fast Build & Pre-Publish Gates',
+      slug: 'feat-build-validation',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'VALIDATION',
+      icon: '🛡️',
+      summary:
+        'Run `npx slotwire scan` in CI and expose `/api/slotwire/validate` for CMS `onBeforePublish` hooks so broken schemas never reach production.',
+      order: 40,
+    },
+  },
+  {
+    id: 'sw_feat_5',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-archetypes',
+    title: 'Design-First Semantic Archetypes',
+    data: {
+      title: 'Design-First Semantic Archetypes',
+      slug: 'feat-archetypes',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'ARCHETYPES',
+      icon: '🧩',
+      summary:
+        'Distill `bento`, `narrative`, and `standard` page layouts directly from Astro components with automatic cascade and shared reference resolution.',
+      order: 50,
+    },
+  },
+  {
+    id: 'sw_feat_6',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-precreate-cloner',
+    title: '1-Click Pre-Create Cloner',
+    data: {
+      title: '1-Click Pre-Create Cloner',
+      slug: 'feat-precreate-cloner',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'SCAFFOLDING',
+      icon: '🪄',
+      summary:
+        'Clone existing page layouts or distilled archetypes into live CMS draft records straight from the staging preview workbench.',
+      order: 60,
+    },
+  },
+  {
+    id: 'sw_feat_7',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-navigation',
+    title: 'Navigation Contracts (s.navigation)',
+    data: {
+      title: 'Navigation Contracts (s.navigation)',
+      slug: 'feat-navigation',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'ROUTING',
+      icon: '🧭',
+      summary:
+        'Formally model header, dropdown, and footer menus in CMS collections and automatically place newly created pages — no more unlinked dark pages.',
+      order: 70,
+    },
+  },
+  {
+    id: 'sw_feat_8',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'feat-ai-agents',
+    title: 'Built for AI Coding Agents',
+    data: {
+      title: 'Built for AI Coding Agents',
+      slug: 'feat-ai-agents',
+      pageSlug: 'home',
+      sectionKey: 'features',
+      badgeText: 'AI VELOCITY',
+      icon: '🤖',
+      summary:
+        'Canonical archetypes and strict contracts eliminate schema guesswork, letting coding agents scaffold new Astro pages and CMS slots deterministically.',
+      order: 80,
+    },
+  },
+
+  // ── slotwire.dev: feature_cards (transformers) ────────────────────────────
+  {
+    id: 'sw_tx_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-slot-pipeline',
+    title: 'Two-Phase Slot Pipelines (tx.createSlotPipeline)',
+    data: {
+      title: 'Two-Phase Slot Pipelines (tx.createSlotPipeline)',
+      slug: 'tx-slot-pipeline',
+      pageSlug: 'home',
+      sectionKey: 'transformers',
+      badgeText: 'PHASE 1 + 2',
+      summary:
+        'Phase 1 extracts explicit slot boundaries from WordPress `[slotwire_slot key="..."]` shortcodes or Gutenberg `<!-- wp:slotwire/slot -->` blocks (with detector fallback). Phase 2 sanitizes and shapes content into your strict Zod schema.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_tx_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-toolkit',
+    title: 'Reusable Pure Functional Toolkit (tx.*)',
+    data: {
+      title: 'Reusable Pure Functional Toolkit (tx.*)',
+      slug: 'tx-toolkit',
+      pageSlug: 'home',
+      sectionKey: 'transformers',
+      badgeText: 'ZERO-DEPENDENCY',
+      summary:
+        'Import `tx` from `@slotwire/core` for `cleanShortcodes`, `stripHtml`, `extractHeading`, `extractButton`, `extractImages`, `extractParagraphs`, `decodeEntities`, and Divi builder extractors — no fragile ad-hoc regexes.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_tx_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'tx-dry-run-validation',
+    title: 'Dry-Run Contract Validation Through Content Transformers',
+    data: {
+      title: 'Dry-Run Contract Validation Through Content Transformers',
+      slug: 'tx-dry-run-validation',
+      pageSlug: 'home',
+      sectionKey: 'transformers',
+      badgeText: 'FAIL-FAST',
+      summary:
+        '`validateContract` executes your live content transformers during `slotwire scan` and pre-publish checks. If a WordPress or Strapi payload fails transformation or misses a required boundary, the build fails immediately with remediation steps.',
+      order: 30,
+    },
+  },
+
+  // ── slotwire.dev: feature_cards (wordpress) ───────────────────────────────
+  {
+    id: 'sw_wp_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'wp-deep-links',
+    title: '1-Click In-Situ WP Admin Deep Linking',
+    data: {
+      title: '1-Click In-Situ WP Admin Deep Linking',
+      slug: 'wp-deep-links',
+      pageSlug: 'home',
+      sectionKey: 'wordpress',
+      badgeText: 'WP ADAPTER',
+      icon: '🔗',
+      summary:
+        'Every slot on your Astro staging site gets a hover badge linking directly to `wp-admin/post.php?post={id}&action=edit` — ending the 80-field ACF needle-in-a-haystack hunt.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_wp_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'wp-preview-bridge',
+    title: 'Restored Native WordPress Preview Button',
+    data: {
+      title: 'Restored Native WordPress Preview Button',
+      slug: 'wp-preview-bridge',
+      pageSlug: 'home',
+      sectionKey: 'wordpress',
+      badgeText: 'LIVE DRAFTS',
+      icon: '👁️',
+      summary:
+        'A lightweight `preview_post_link` hook redirects WordPress’s native Preview button straight to your Astro Edge SSR staging URL with `?slotwire_preview=true` and live draft telemetry.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_wp_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'wp-slot-boundaries',
+    title: 'Explicit Slot Boundaries & Divi/HTML Migration',
+    data: {
+      title: 'Explicit Slot Boundaries & Divi/HTML Migration',
+      slug: 'wp-slot-boundaries',
+      pageSlug: 'home',
+      sectionKey: 'wordpress',
+      badgeText: 'CONTENT TRANSFORMERS',
+      icon: '🧱',
+      summary:
+        'Wrap sections in `[slotwire_slot key="..."]` shortcodes or `SlotWire Slot` Gutenberg blocks. `tx.createSlotPipeline` strips Divi/Visual Composer noise into clean, Zod-validated Astro props.',
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_wp_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'wp-acf-guard',
+    title: 'Build-Time ACF Contract Guard & Clean Off-Ramp',
+    data: {
+      title: 'Build-Time ACF Contract Guard & Clean Off-Ramp',
+      slug: 'wp-acf-guard',
+      pageSlug: 'home',
+      sectionKey: 'wordpress',
+      badgeText: 'FAIL-FAST CI',
+      icon: '🛡️',
+      summary:
+        '`npx slotwire scan` audits ACF and Gutenberg fields before deploy so missing images or repeaters never break production — and `tx.generateCompositeZipFiles` exports bounded slots cleanly to SlottD if you ever migrate off WordPress.',
+      order: 40,
+    },
+  },
+
+  // ── slotwire.dev: code_showcases ──────────────────────────────────────────
+  {
+    id: 'sw_code_1',
+    site_id: 'slotwire.dev',
+    collection: 'code_showcases',
+    slug: 'contract',
+    title: 'Define Typed Slots & Navigation Contracts',
+    data: {
+      title: 'Define Typed Slots & Navigation Contracts',
+      slug: 'contract',
+      tabName: '1. slotwire.config.ts',
+      badgeText: 'STEP 1 · CONTRACT DEFINITION',
+      description: 'Declare your CMS target, semantic slots, and preview routes in a single Zod-backed contract file.',
+      codeTitle: 'slotwire.config.ts',
+      language: 'typescript',
+      code: `import { defineContract, s } from '@slotwire/core';
+
+export default defineContract({
+  siteId: 'yourdomain.com',
+  cms: {
+    provider: 'slottd',
+    apiUrl: process.env.CMS_API_URL || 'https://cms.yourdomain.com',
+  },
+  navigation: s.navigation({
+    collection: 'site_navigation',
+    menus: ['header_main', 'footer_primary'],
+  }),
+  slots: {
+    hero: s.object({
+      title: s.string().max(120),
+      description: s.string().max(320),
+      primaryCtaText: s.string(),
+      primaryCtaUrl: s.url(),
+    }).previewRoute('/'),
+
+    feature_cards: s.collection('feature_cards', {
+      title: s.string().max(100),
+      summary: s.string().max(400),
+      order: s.number().optional(),
+    }).previewRoute('/#features'),
+  },
+});`,
+      callouts: JSON.stringify([
+        { title: 'Single Source of Truth', desc: 'Shared by Astro components, the CLI scanner, and CMS pre-publish hooks.' },
+        { title: 'Reverse Route Mapping', desc: '.previewRoute() links every CMS record directly to its live Astro URL.' },
+        { title: 'Strict Zod Validation', desc: 'Catches missing fields, length overflows, and invalid URLs before deploy.' },
+      ]),
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_code_2',
+    site_id: 'slotwire.dev',
+    collection: 'code_showcases',
+    slug: 'transformers',
+    title: 'Normalize WordPress, Strapi & Legacy Payloads with tx',
+    data: {
+      title: 'Normalize WordPress, Strapi & Legacy Payloads with tx',
+      slug: 'transformers',
+      tabName: '2. Content Transformers (tx)',
+      badgeText: 'STEP 2 · CONTENT TRANSFORMERS',
+      description: 'Use provider-level or slot-level content transformers and two-phase `tx.createSlotPipeline` to turn legacy markup into clean Astro props.',
+      codeTitle: 'slotwire.config.ts (Content Transformers)',
+      language: 'typescript',
+      code: `import { defineContract, s, tx } from '@slotwire/core';
+
+// Two-phase pipeline: extracts [slotwire_slot key="hero"] or Gutenberg block,
+// then sanitizes Divi/HTML markup into strict Astro props.
+const heroPipeline = tx.createSlotPipeline({
+  slotKey: 'hero',
+  transform: (rawSlice) => ({
+    title: tx.extractHeading(rawSlice, 'h1') ?? '',
+    description: tx.extractParagraphs(rawSlice)[0] ?? '',
+    cta: tx.extractButton(rawSlice),
+  }),
+});
+
+export default defineContract({
+  cms: { provider: 'wordpress', apiUrl: 'https://legacy-wp.example.com' },
+  transformers: {
+    // Provider-level normalizer (e.g. unwrap Strapi v4 attributes or decode WP entities)
+    wordpress: (raw) => ({ ...raw, title: tx.decodeEntities(raw.title?.rendered || '') }),
+  },
+  slots: {
+    hero: s.object({
+      title: s.string().max(120),
+      description: s.string(),
+      cta: s.object({ text: s.string(), url: s.url() }).optional(),
+    }, { transform: heroPipeline }),
+  },
+});`,
+      callouts: JSON.stringify([
+        { title: '4-Level Cascade', desc: 'Slot transform → Slot registry → Collection registry → Provider fallback.' },
+        { title: 'Migrate Without Rewrites', desc: 'Decouple legacy WordPress/Divi sites onto Astro while editors stay productive.' },
+        { title: 'Validated Dry-Run', desc: 'slotwire scan runs your transformers and flags broken boundaries immediately.' },
+      ]),
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_code_3',
+    site_id: 'slotwire.dev',
+    collection: 'code_showcases',
+    slug: 'astro-config',
+    title: 'Static Production (0 KB JS) + SSR Staging Assist Mode',
+    data: {
+      title: 'Static Production (0 KB JS) + SSR Staging Assist Mode',
+      slug: 'astro-config',
+      tabName: '3. astro.config.mjs',
+      badgeText: 'STEP 3 · ASTRO INTEGRATION',
+      description: 'Compile production to 100% static HTML while enabling dynamic SSR draft previews on staging.',
+      codeTitle: 'astro.config.mjs',
+      language: 'javascript',
+      code: `import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
+import { slotwire } from 'astro-slotwire';
+import slotwireConfig from './slotwire.config.ts';
+
+const isStaging = process.env.ENVIRONMENT === 'staging';
+
+export default defineConfig({
+  site: 'https://yourdomain.com',
+  output: isStaging ? 'server' : 'static',
+  adapter: isStaging ? cloudflare() : undefined,
+  integrations: [
+    slotwire({ config: slotwireConfig }),
+  ],
+});`,
+      callouts: JSON.stringify([
+        { title: 'Zero Prod Overhead', desc: 'Production builds emit static HTML with zero SlotWire client JavaScript.' },
+        { title: 'Live Preview Bypass', desc: 'Staging honors slotwire_preview=true cookies to stream live CMS drafts.' },
+        { title: 'Native Astro Loaders', desc: 'Astro keeps full ownership of data fetching — SlotWire never locks you in.' },
+      ]),
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_code_4',
+    site_id: 'slotwire.dev',
+    collection: 'code_showcases',
+    slug: 'astro-component',
+    title: 'Wrap Astro UI Regions with <SlotWire />',
+    data: {
+      title: 'Wrap Astro UI Regions with <SlotWire />',
+      slug: 'astro-component',
+      tabName: '4. <SlotWire />',
+      badgeText: 'STEP 4 · IN-SITU COMPONENT',
+      description: 'Bind Astro components to their CMS collection & archetype for instant visual overlays and deep-link editing.',
+      codeTitle: 'src/pages/index.astro',
+      language: 'astro',
+      code: `---
+import SlotWire from 'astro-slotwire/SlotWire.astro';
+import { getFeatureCards } from '@/lib/cms';
+
+const cards = await getFeatureCards('home', 'features');
+---
+
+<SlotWire
+  slotKey="home_features"
+  archetype="cards"
+  collection="feature_cards"
+  pageSlug="home"
+  sectionKey="features"
+  data={cards}
+  required={true}
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    {cards.map((card) => (
+      <article class="card">
+        <h3>{card.title}</h3>
+        <p>{card.summary}</p>
+      </article>
+    ))}
+  </div>
+</SlotWire>`,
+      callouts: JSON.stringify([
+        { title: 'Inert Semantic Tags', desc: 'Emits clean data-slotwire-* attributes in HTML for zero-cost telemetry.' },
+        { title: '1-Click CMS Deep Link', desc: 'Editors click any highlighted slot in Assist Mode to edit the exact CMS item.' },
+        { title: 'Fail-Fast Safety', desc: 'Missing required slots surface explicit diagnostics instead of silent blanks.' },
+      ]),
+      order: 40,
+    },
+  },
+  {
+    id: 'sw_code_5',
+    site_id: 'slotwire.dev',
+    collection: 'code_showcases',
+    slug: 'cli-scan',
+    title: 'Verify 100% Contract Coverage Before Deploy',
+    data: {
+      title: 'Verify 100% Contract Coverage Before Deploy',
+      slug: 'cli-scan',
+      tabName: '5. CLI Scan',
+      badgeText: 'STEP 5 · BUILD-TIME GATE',
+      description: 'Run @slotwire/cli in local dev or CI/CD to audit every page, slot, and transformer before shipping.',
+      codeTitle: 'Terminal',
+      language: 'bash',
+      code: `# Install SlotWire in your Astro project
+npm install @slotwire/core astro-slotwire
+
+# Run build-time schema & transformer contract audit
+npx slotwire scan
+
+# Example output:
+# ✔ home_hero           (page_sections)  — valid (transformed + Zod passed)
+# ✔ home_features       (feature_cards)  — valid (8 records)
+# ✔ home_code_showcases (code_showcases) — valid (5 records)
+# ✔ Contract Audit Passed: 100% required slots verified.`,
+      callouts: JSON.stringify([
+        { title: 'CI/CD Friendly', desc: 'Exits non-zero on any contract violation or missing required slot.' },
+        { title: 'Gap Matrix', desc: 'Pinpoints exact collection, slug, and field causing a mismatch.' },
+        { title: 'Pre-Publish Parity', desc: 'Same validation engine powers SlottD’s onBeforePublish hook.' },
+      ]),
+      order: 50,
+    },
+  },
+
+  // ── slotwire.dev: qa_items ────────────────────────────────────────────────
+  {
+    id: 'sw_qa_1',
+    site_id: 'slotwire.dev',
+    collection: 'qa_items',
+    slug: 'why-astro-first',
+    title: 'Why is SlotWire coupled so closely with Astro?',
+    data: {
+      question: 'Why is SlotWire coupled so closely with Astro?',
+      slug: 'why-astro-first',
+      pageSlug: 'home',
+      category: 'architecture',
+      answer:
+        'Astro’s zero-JS-by-default static output and clean component/islands model are the ideal match for headless websites — but traditional visual page builders destroy that performance by shipping heavy client runtimes. SlotWire preserves 100% of Astro’s static HTML speed in production (0 KB JS) while giving editors live visual in-situ editing in Astro staging mode.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_qa_2',
+    site_id: 'slotwire.dev',
+    collection: 'qa_items',
+    slug: 'is-slotwire-an-orm',
+    title: 'Is SlotWire a CMS data client or ORM?',
+    data: {
+      question: 'Is SlotWire a CMS data client or ORM?',
+      slug: 'is-slotwire-an-orm',
+      pageSlug: 'home',
+      category: 'architecture',
+      answer:
+        'No — by design. SlotWire is strictly a Contract, Content Transformer, Telemetry, and Visual In-Situ Bridge. Data querying and caching belong natively in Astro (Content Layer Loaders or your own typed fetchers like @directus/sdk). SlotWire consumes your fetched data to validate contracts, run content transformers, and wire up visual editing.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_qa_3',
+    site_id: 'slotwire.dev',
+    collection: 'qa_items',
+    slug: 'how-do-transformers-help',
+    title: 'When should I use SlotWire Content Transformers (tx)?',
+    data: {
+      question: 'When should I use SlotWire Content Transformers (tx)?',
+      slug: 'how-do-transformers-help',
+      pageSlug: 'home',
+      category: 'transformers',
+      answer:
+        'Use content transformers whenever your CMS returns noisy or nested payloads — such as WordPress shortcodes, Divi builder markup, Gutenberg blocks, or Strapi v4 attributes wrappers. With `tx.createSlotPipeline` and provider/collection/slot content transformers, you extract and sanitize raw content once at the contract boundary so your Astro components stay completely clean.',
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_qa_4',
+    site_id: 'slotwire.dev',
+    collection: 'qa_items',
+    slug: 'do-i-need-slottd',
+    title: 'Do I have to use SlottD with SlotWire?',
+    data: {
+      question: 'Do I have to use SlottD with SlotWire?',
+      slug: 'do-i-need-slottd',
+      pageSlug: 'home',
+      category: 'ecosystem',
+      answer:
+        'Not at all. SlotWire includes pluggable adapters for Directus, WordPress, SonicJS, Strapi, Payload CMS, Keystatic, and Decap CMS. However, SlottD (slottd.dev) was engineered as SlotWire’s native edge companion — giving you out-of-the-box semantic archetype packs, live preview bypass, Git release sync, and pre-publish contract validation on Cloudflare Workers.',
+      order: 40,
+    },
+  },
+  {
+    id: 'sw_qa_5',
+    site_id: 'slotwire.dev',
+    collection: 'qa_items',
+    slug: 'why-fail-fast',
+    title: 'Why does SlotWire avoid silent fallbacks and default slugs?',
+    data: {
+      question: 'Why does SlotWire avoid silent fallbacks and default slugs?',
+      slug: 'why-fail-fast',
+      pageSlug: 'home',
+      category: 'philosophy',
+      answer:
+        'Silent heuristic fallbacks mask broken CMS integrations until a customer notices stale or missing content in production. SlotWire follows a Fail-Fast, Fail-Hard contract philosophy: if a required slot, slug, or transformer boundary is missing or invalid, you get an immediate, actionable error during build or pre-publish.',
+      order: 50,
+    },
+  },
+
+  // =========================================================================
+  // SLOTTD.DEV
+  // =========================================================================
+  {
+    id: 'sd_settings_main',
+    site_id: 'slottd.dev',
+    collection: 'site_settings',
+    slug: 'default',
+    title: 'SlottD Site Settings',
+    data: {
+      title: 'SlottD Site Settings',
+      slug: 'default',
+      siteTitle: 'SlottD',
+      tagline: 'Edge-Native Micro-CMS for Cloudflare Workers, Astro & SlotWire',
+      defaultMetaDescription:
+        'A fully online, edge-native micro-CMS deployed as a Cloudflare Worker on D1 and R2 — with Directus-compatible REST, universal Git sync, zero-build Micro-Studio, and native SlotWire synergy.',
+      githubUrl: 'https://github.com/bmoelk/slottD',
+      copyrightText: 'MIT License © BrainEndeavor',
+    },
+  },
+  {
+    id: 'sd_page_home',
+    site_id: 'slottd.dev',
+    collection: 'pages',
+    slug: 'home',
+    title: 'SlottD — Edge-Native Micro-CMS for Astro & SlotWire',
+    data: {
+      title: 'SlottD — Edge-Native Micro-CMS for Astro & SlotWire',
+      slug: 'home',
+      badgeText: 'EDGE-NATIVE MICRO-CMS',
+      subtitle: 'Cloudflare Workers + D1 + R2 + Universal Git Sync.',
+      description: 'Designed to slot into Astro and SlotWire with zero Docker containers.',
+      content: 'SlottD is an edge-native micro-CMS built for Cloudflare Workers, Astro, and SlotWire.',
+      template: 'standard',
+    },
+  },
+
+  // ── slottd.dev: page_sections ─────────────────────────────────────────────
+  {
+    id: 'sd_sec_hero',
+    site_id: 'slottd.dev',
+    collection: 'page_sections',
+    slug: 'home-hero',
+    title: 'The Edge-Native, Git Synchronized, Micro-CMS',
+    data: {
+      title: 'The Edge-Native, Git Synchronized, Micro-CMS',
+      slug: 'home-hero',
+      pageSlug: 'home',
+      sectionKey: 'hero',
+      badgeText: 'CLOUDFLARE WORKERS · D1 · R2 · DIRECTUS REST · GIT SYNC',
+      description:
+        'SlottD ("Slotted") is a headless micro-CMS deployed directly to Cloudflare Workers, D1, and R2 — with Directus-compatible REST APIs, Git-preserved immutable releases, a zero-build Micro-Studio, and an optional Rust Briefcase TUI.',
+      primaryCtaText: 'Quick Start',
+      primaryCtaUrl: '#quickstart',
+      secondaryCtaText: 'Pair with SlotWire ↗',
+      secondaryCtaUrl: 'https://slotwire.dev',
+      order: 10,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sd_sec_capabilities',
+    site_id: 'slottd.dev',
+    collection: 'page_sections',
+    slug: 'home-capabilities',
+    title: 'Everything You Need at the Edge — Nothing You Don’t',
+    data: {
+      title: 'Everything You Need at the Edge — Nothing You Don’t',
+      slug: 'home-capabilities',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'CORE CAPABILITIES',
+      description:
+        'Built for developers who want the ergonomics of a modern headless CMS without maintaining multi-gigabyte Docker stacks or vendor lock-in.',
+      order: 20,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sd_sec_architecture',
+    site_id: 'slottd.dev',
+    collection: 'page_sections',
+    slug: 'home-architecture',
+    title: 'Operational Modes & Three-Tier Topology',
+    data: {
+      title: 'Operational Modes & Three-Tier Topology',
+      slug: 'home-architecture',
+      pageSlug: 'home',
+      sectionKey: 'architecture',
+      badgeText: 'DEPLOYMENT & SYNC MODES',
+      description:
+        'Run SlottD completely hosted in Cloudflare’s cloud, strictly local via the Rust Briefcase TUI, or combine both in mixed mode with Git acting as the open, immutable sync bridge across all three tiers.',
+      order: 30,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sd_sec_slotwire',
+    site_id: 'slottd.dev',
+    collection: 'page_sections',
+    slug: 'home-slotwire-bridge',
+    title: 'Engineered as SlotWire’s Native Companion CMS',
+    data: {
+      title: 'Engineered as SlotWire’s Native Companion CMS',
+      slug: 'home-slotwire-bridge',
+      pageSlug: 'home',
+      sectionKey: 'slotwire_bridge',
+      badgeText: 'NATIVE SLOTWIRE SYNERGY',
+      description:
+        'SlottD runs cleanly as a standalone Directus-compatible micro-CMS, and unlocks full in-situ visual editing when paired with SlotWire in Astro: deep-linked editing, live draft preview bypass, semantic archetype packs, and automated pre-publish contract validation.',
+      primaryCtaText: 'Explore slotwire.dev',
+      primaryCtaUrl: 'https://slotwire.dev',
+      order: 40,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sd_sec_quickstart',
+    site_id: 'slottd.dev',
+    collection: 'page_sections',
+    slug: 'home-quickstart',
+    title: 'Deploy to Cloudflare Workers in Minutes',
+    data: {
+      title: 'Deploy to Cloudflare Workers in Minutes',
+      slug: 'home-quickstart',
+      pageSlug: 'home',
+      sectionKey: 'quickstart',
+      badgeText: 'QUICK START',
+      description:
+        'Run online on Cloudflare Workers + D1 + R2, connect from Astro with standard `@directus/sdk`, or launch the optional local Rust Briefcase TUI.',
+      order: 50,
+      enabled: true,
+    },
+  },
+
+  // ── slottd.dev: feature_cards (hero_proof) ────────────────────────────────
+  {
+    id: 'sd_proof_1',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'sd-proof-cf',
+    title: 'Cloudflare Workers + D1 + R2',
+    data: { title: 'Cloudflare Workers + D1 + R2', slug: 'sd-proof-cf', pageSlug: 'home', sectionKey: 'hero_proof', order: 10 },
+  },
+  {
+    id: 'sd_proof_2',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'sd-proof-directus',
+    title: 'Directus REST Compatible',
+    data: { title: 'Directus REST Compatible', slug: 'sd-proof-directus', pageSlug: 'home', sectionKey: 'hero_proof', order: 20 },
+  },
+  {
+    id: 'sd_proof_3',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'sd-proof-git',
+    title: 'Universal Git Sync',
+    data: { title: 'Universal Git Sync', slug: 'sd-proof-git', pageSlug: 'home', sectionKey: 'hero_proof', order: 30 },
+  },
+  {
+    id: 'sd_proof_4',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'sd-proof-briefcase',
+    title: 'Optional Rust Briefcase TUI',
+    data: { title: 'Optional Rust Briefcase TUI', slug: 'sd-proof-briefcase', pageSlug: 'home', sectionKey: 'hero_proof', order: 40 },
+  },
+
+  // ── slottd.dev: feature_cards (operational_modes) ─────────────────────────
+  {
+    id: 'sd_mode_cloud',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'mode-cloud',
+    title: 'A. Hosted / Cloud Only',
+    data: {
+      title: 'A. Hosted / Cloud Only',
+      slug: 'mode-cloud',
+      pageSlug: 'home',
+      sectionKey: 'operational_modes',
+      badgeText: 'PRIMARY ONLINE',
+      summary:
+        'Run SlottD 100% online on Cloudflare Workers with zero local workstation tooling. Editors work directly in the edge Micro-Studio while Git provides immutable release tags and disaster recovery over Smart HTTP.',
+      content: JSON.stringify({
+        modeId: 'cloud',
+        t1Status: 'Inactive (Not Required)',
+        t1Detail: 'No local Rust Briefcase or terminal tools needed — everything runs in the browser.',
+        t2Status: 'Optional / Recommended',
+        t2Detail: 'Worker syncs flat JSON/Markdown releases over Smart HTTP (isomorphic-git) for immutable backups.',
+        t3Status: 'Active (Primary)',
+        t3Detail: 'Cloudflare Worker serves Directus REST, Micro-Studio UI, D1 SQLite views, and descriptive R2 media.',
+      }),
+      order: 10,
+    },
+  },
+  {
+    id: 'sd_mode_briefcase',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'mode-briefcase',
+    title: 'B. Local / Briefcase Only',
+    data: {
+      title: 'B. Local / Briefcase Only',
+      slug: 'mode-briefcase',
+      pageSlug: 'home',
+      sectionKey: 'operational_modes',
+      badgeText: 'OFFLINE-FIRST',
+      summary:
+        'Run the entire CMS and Astro site locally on your workstation with zero cloud dependencies. The Rust Briefcase TUI supervises wrangler dev + astro dev side-by-side and pushes content releases via native Git SSH.',
+      content: JSON.stringify({
+        modeId: 'briefcase',
+        t1Status: 'Active (Primary)',
+        t1Detail: 'Rust Briefcase TUI supervises local Worker (:8787), Miniflare D1 SQLite, Astro (:4321), and live query telemetry.',
+        t2Status: 'Active (Native Git SSH)',
+        t2Detail: 'Exports D1 records to flat files, tags releases, and pushes/hydrates using your host Git CLI and ~/.ssh keys.',
+        t3Status: 'Inactive (Not Required)',
+        t3Detail: 'No remote Cloudflare Worker required — ideal for static-only CI builds or air-gapped local authoring.',
+      }),
+      order: 20,
+    },
+  },
+  {
+    id: 'sd_mode_mixed',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'mode-mixed',
+    title: 'C. Main Cloud + Briefcase',
+    data: {
+      title: 'C. Main Cloud + Briefcase',
+      slug: 'mode-mixed',
+      pageSlug: 'home',
+      sectionKey: 'operational_modes',
+      badgeText: 'FULL 3-TIER SYNC',
+      summary:
+        'Combine both worlds: online teams edit in the live Cloudflare Worker while developers author locally in Briefcase with live telemetry. Universal Git acts as the bidirectional sync and release bridge between edge and workstation.',
+      content: JSON.stringify({
+        modeId: 'mixed',
+        t1Status: 'Active (Dev Workstation)',
+        t1Detail: 'Local Briefcase hydrates from any Git release tag, runs offline edits + Astro previews, and exports clean commits.',
+        t2Status: 'Active (Sync & Release Hub)',
+        t2Detail: 'Decentralized Git repository coordinates immutable release tags between local SSH workstations and edge Smart HTTP.',
+        t3Status: 'Active (Production Edge)',
+        t3Detail: 'Production Cloudflare Worker serves live sites and online Micro-Studio editors, hydrating or publishing directly via Git.',
+      }),
+      order: 30,
+    },
+  },
+
+  // ── slottd.dev: feature_cards (slotwire_synergy) ──────────────────────────
+  {
+    id: 'sd_syn_1',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'syn-preview-bypass',
+    title: 'Live slotwire_preview=true draft bypass',
+    data: { title: 'Live slotwire_preview=true draft bypass', slug: 'syn-preview-bypass', pageSlug: 'home', sectionKey: 'slotwire_synergy', order: 10 },
+  },
+  {
+    id: 'sd_syn_2',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'syn-deep-links',
+    title: 'Deep-linked Micro-Studio editing',
+    data: { title: 'Deep-linked Micro-Studio editing', slug: 'syn-deep-links', pageSlug: 'home', sectionKey: 'slotwire_synergy', order: 20 },
+  },
+  {
+    id: 'sd_syn_3',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'syn-contract-check',
+    title: 'Pre-publish slotwireContractCheck',
+    data: { title: 'Pre-publish slotwireContractCheck', slug: 'syn-contract-check', pageSlug: 'home', sectionKey: 'slotwire_synergy', order: 30 },
+  },
+  {
+    id: 'sd_syn_4',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'syn-archetype-pack',
+    title: 'Built-in slotwirePack archetypes',
+    data: { title: 'Built-in slotwirePack archetypes', slug: 'syn-archetype-pack', pageSlug: 'home', sectionKey: 'slotwire_synergy', order: 40 },
+  },
+
+  // ── slottd.dev: feature_cards (capabilities) ──────────────────────────────
+  {
+    id: 'sd_cap_1',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'cap-directus-rest',
+    title: 'Directus-Compatible REST Engine',
+    data: {
+      title: 'Directus-Compatible REST Engine',
+      slug: 'cap-directus-rest',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'STANDARD API',
+      icon: '🧭',
+      summary:
+        'Implements Directus filter, sort, pagination, and `/items`, `/files`, and `/activity` endpoints so `@directus/sdk` works out of the box with zero Docker containers.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sd_cap_2',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'cap-hybrid-d1',
+    title: 'Hybrid D1 + Dynamic SQLite Views',
+    data: {
+      title: 'Hybrid D1 + Dynamic SQLite Views',
+      slug: 'cap-hybrid-d1',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'CLOUDFLARE D1',
+      icon: '📦',
+      summary:
+        'Indexed physical routing columns (`collection`, `slug`, `status`) paired with JSON payloads, isolated `draft_data` working copies, and dynamic SQLite `VIEW`s for zero-downtime schema evolution.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sd_cap_3',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'cap-git-sync',
+    title: 'Universal Git Synchronization',
+    data: {
+      title: 'Universal Git Synchronization',
+      slug: 'cap-git-sync',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'ZERO LOCK-IN',
+      icon: '🔄',
+      summary:
+        'Pure Smart HTTP via `isomorphic-git` at the edge and native Git CLI + SSH locally. Works with GitHub, GitLab, Bitbucket, or Gitea — with immutable release tags and 1-click D1 hydration.',
+      order: 30,
+    },
+  },
+  {
+    id: 'sd_cap_4',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'cap-r2-media',
+    title: 'Descriptive R2 Media Storage',
+    data: {
+      title: 'Descriptive R2 Media Storage',
+      slug: 'cap-r2-media',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'CLOUDFLARE R2',
+      icon: '🖼️',
+      summary:
+        'Stores assets under clean, human-readable R2 keys (`hero-banner.png`) instead of opaque UUIDs, backed by bi-directional UUID ↔ key resolution in D1.',
+      order: 40,
+    },
+  },
+  {
+    id: 'sd_cap_5',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'cap-micro-studio',
+    title: 'Zero-Build Micro-Studio UI',
+    data: {
+      title: 'Zero-Build Micro-Studio UI',
+      slug: 'cap-micro-studio',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'LEAN UI',
+      icon: '⚡',
+      summary:
+        'Server-rendered via `hono/html` inside the Worker with vendored Alpine.js, live Markdown preview, side-by-side draft diffs, and resilient `<textarea>` fallbacks.',
+      order: 50,
+    },
+  },
+  {
+    id: 'sd_cap_6',
+    site_id: 'slottd.dev',
+    collection: 'feature_cards',
+    slug: 'cap-briefcase',
+    title: 'Optional Rust Briefcase TUI',
+    data: {
+      title: 'Optional Rust Briefcase TUI',
+      slug: 'cap-briefcase',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'LOCAL COMMAND CENTER',
+      icon: '🧳',
+      summary:
+        'Prefer offline-first local dev? The companion Rust TUI supervises `wrangler dev` + `astro dev` side-by-side with live query latency telemetry, native Git SSH bridge, and OS keyring integration.',
+      order: 60,
+    },
+  },
+
+  // ── slottd.dev: code_showcases ────────────────────────────────────────────
+  {
+    id: 'sd_code_1',
+    site_id: 'slottd.dev',
+    collection: 'code_showcases',
+    slug: 'edge-deploy',
+    title: 'Deploy SlottD on Cloudflare Workers',
+    data: {
+      title: 'Deploy SlottD on Cloudflare Workers',
+      slug: 'edge-deploy',
+      tabName: '1. Edge Deploy',
+      badgeText: 'PRIMARY ONLINE WORKFLOW',
+      description: 'Clone, migrate D1, and deploy your zero-Docker micro-CMS to Cloudflare’s global edge.',
+      codeTitle: 'Terminal',
+      language: 'bash',
+      code: `git clone https://github.com/bmoelk/slottD.git
+cd slottD && npm install
+
+# Apply additive D1 SQLite migrations
+npm run db:migrate:local
+npm run db:migrate:remote
+
+# Deploy to Cloudflare Workers with your private bindings
+npm run deploy:prod`,
+      order: 10,
+    },
+  },
+  {
+    id: 'sd_code_2',
+    site_id: 'slottd.dev',
+    collection: 'code_showcases',
+    slug: 'astro-directus',
+    title: 'Query SlottD from Astro with @directus/sdk',
+    data: {
+      title: 'Query SlottD from Astro with @directus/sdk',
+      slug: 'astro-directus',
+      tabName: '2. Astro + Directus SDK',
+      badgeText: 'STANDARD CLIENT',
+      description: 'Use standard Directus REST queries in Astro Content Layer loaders with live preview support.',
+      codeTitle: 'src/lib/cms.ts',
+      language: 'typescript',
+      code: `import { createDirectus, rest, readItems } from '@directus/sdk';
+
+export const cms = createDirectus(import.meta.env.SLOTTD_API_URL).with(rest());
+
+export async function getSections(siteId: string, preview = false) {
+  return cms.request(
+    readItems('page_sections', {
+      filter: {
+        site_id: { _eq: siteId },
+        status: { _eq: preview ? 'draft' : 'published' },
+      },
+      sort: ['order'],
+    })
+  );
+}`,
+      order: 20,
+    },
+  },
+  {
+    id: 'sd_code_3',
+    site_id: 'slottd.dev',
+    collection: 'code_showcases',
+    slug: 'pre-publish',
+    title: 'Enforce SlotWire Contracts Before Publishing',
+    data: {
+      title: 'Enforce SlotWire Contracts Before Publishing',
+      slug: 'pre-publish',
+      tabName: '3. Pre-Publish Checks',
+      badgeText: 'LIFECYCLE HOOKS',
+      description: 'Plug SlotWire schema validation and media integrity checks directly into SlottD’s publish pipeline.',
+      codeTitle: 'slottd.config.ts',
+      language: 'typescript',
+      code: `import {
+  slotwirePack,
+  runCheckPipeline,
+  slotwireContractCheck,
+  mediaIntegrityCheck,
+  type SlottdConfig,
+} from 'slottd';
+
+export const config: SlottdConfig = {
+  packs: [slotwirePack],
+  hooks: {
+    onBeforePublish: (ctx) =>
+      runCheckPipeline([
+        slotwireContractCheck({
+          endpoint: 'https://edit.yourdomain.com/api/slotwire/validate',
+        }),
+        mediaIntegrityCheck({ severity: 'warning', checkR2: true }),
+      ], ctx),
+  },
+};`,
+      order: 30,
+    },
+  },
+  {
+    id: 'sd_code_4',
+    site_id: 'slottd.dev',
+    collection: 'code_showcases',
+    slug: 'briefcase-tui',
+    title: 'Optional Local Workstation Mode (Rust Briefcase)',
+    data: {
+      title: 'Optional Local Workstation Mode (Rust Briefcase)',
+      slug: 'briefcase-tui',
+      tabName: '4. Briefcase TUI',
+      badgeText: 'OPTIONAL LOCAL MODE',
+      description: 'Supervise both SlottD (:8787) and Astro (:4321) offline with live query telemetry and Git release commands.',
+      codeTitle: 'Terminal',
+      language: 'bash',
+      code: `# Launch the interactive Rust Briefcase TUI
+npm run briefcase
+
+# Or run headless Git export / release / restore subcommands in CI:
+cargo run --manifest-path briefcase/Cargo.toml -- export
+cargo run --manifest-path briefcase/Cargo.toml -- release --tag release-v1.0.0`,
+      order: 40,
+    },
+  },
+];
+
+function findD1Sqlite(): string {
+  const baseDir = path.resolve(
+    __dirname,
+    '../.wrangler/state/v3/d1/miniflare-D1DatabaseObject'
+  );
+  if (!fs.existsSync(baseDir)) {
+    throw new Error(`D1 directory not found: ${baseDir}`);
+  }
+  const files = fs.readdirSync(baseDir).filter((f) => f.endsWith('.sqlite'));
+  if (!files.length) {
+    throw new Error('No .sqlite file found in miniflare D1 directory.');
+  }
+  return path.join(baseDir, files[0]);
+}
+
+function runSeed() {
+  const dbPath = findD1Sqlite();
+  console.log(`Connecting to local D1: ${dbPath}`);
+  const db = new DatabaseSync(dbPath);
+  const now = Date.now();
+
+  const upsert = db.prepare(`
+    INSERT INTO documents (
+      id, site_id, collection, slug, title, status, schema_version,
+      data, draft_status, created_at, updated_at
+    ) VALUES (
+      ?, ?, ?, ?, ?, 'published', 1,
+      ?, 'none', ?, ?
+    )
+    ON CONFLICT(site_id, collection, slug) DO UPDATE SET
+      title = excluded.title,
+      data = excluded.data,
+      status = 'published',
+      updated_at = excluded.updated_at
+  `);
+
+  let swCount = 0;
+  let sdCount = 0;
+
+  for (const rec of records) {
+    upsert.run(
+      rec.id,
+      rec.site_id,
+      rec.collection,
+      rec.slug,
+      rec.title,
+      JSON.stringify(rec.data),
+      now,
+      now
+    );
+    if (rec.site_id === 'slotwire.dev') swCount++;
+    else sdCount++;
+  }
+
+  console.log(`✅ Seeded ${swCount} records for slotwire.dev and ${sdCount} records for slottd.dev!`);
+}
+
+runSeed();
