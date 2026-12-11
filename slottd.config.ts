@@ -54,6 +54,8 @@ export const config: SlottdConfig = {
         { name: 'contactEmail', type: 'TEXT', widget: 'text', label: 'Contact Email' },
         { name: 'copyrightText', type: 'TEXT', widget: 'text', label: 'Copyright Notice' },
         { name: 'githubUrl', type: 'TEXT', widget: 'text', label: 'GitHub URL' },
+        { name: 'releasesUrl', type: 'TEXT', widget: 'text', label: 'Releases URL' },
+        { name: 'docsUrl', type: 'TEXT', widget: 'text', label: 'Documentation URL' },
         { name: 'linkedinUrl', type: 'TEXT', widget: 'text', label: 'LinkedIn URL' },
       ],
     },
