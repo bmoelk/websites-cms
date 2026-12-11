@@ -203,6 +203,8 @@ const records: SeedRecord[] = [
       sectionKey: 'archetypes',
       badgeText: '@slotwire/core',
       description: 'Standardized structural building blocks — zero schema guesswork for developers and AI coding agents.',
+      primaryCtaText: 'Read the full Content Archetypes guide →',
+      primaryCtaUrl: '/docs/archetypes',
       order: 35,
       enabled: true,
     },
@@ -1129,6 +1131,935 @@ npx slotwire scan
       answer:
         'Silent heuristic fallbacks mask broken CMS integrations until a customer notices stale or missing content in production. SlotWire follows a Fail-Fast, Fail-Hard contract philosophy: if a required slot, slug, or transformer boundary is missing or invalid, you get an immediate, actionable error during build or pre-publish.',
       order: 50,
+    },
+  },
+
+  // ── slotwire.dev: /docs/archetypes (SlottD-Driven Deep Dive) ──────────────
+  {
+    id: 'sw_page_docs_archetypes',
+    site_id: 'slotwire.dev',
+    collection: 'pages',
+    slug: 'docs-archetypes',
+    title: 'Content Archetypes & Blueprints',
+    data: {
+      title: 'Content Archetypes & Blueprints',
+      slug: 'docs-archetypes',
+      badgeText: 'CORE CONCEPTS',
+      subtitle: 'Standardized structural building blocks that end ad-hoc schema sprawl and power deterministic page scaffolding.',
+      description:
+        'Learn how SlotWire Content Archetypes eliminate the Headless Disconnect across three layers: 8 Canonical Collections, Slot-Level Visual Archetypes, and Page-Level Blueprint Scaffolding.',
+      content:
+        'Content Archetypes give Astro teams, content editors, and AI coding agents a shared, predictable structural vocabulary — replacing one-off page tables with composable, reusable contracts.',
+      template: 'standard',
+    },
+  },
+
+  // docs-archetypes: page_sections
+  {
+    id: 'sw_arch_sec_why',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-why',
+    title: 'Why Content Archetypes? Solving the Headless Disconnect',
+    data: {
+      title: 'Why Content Archetypes? Solving the Headless Disconnect',
+      slug: 'docs-archetypes-why',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'why_archetypes',
+      badgeText: '01 · INDUSTRY RATIONALE',
+      description:
+        'Pure headless CMSs solved API distribution by stripping away presentation, but left teams staring at a blank canvas. Without structural conventions, developers and AI agents invent bespoke tables for every page (about_hero_v2, pottery_table, home_tiles) — triggering schema sprawl, brittle routing, and form-filling fatigue for editors.',
+      order: 10,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_layers',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-layers',
+    title: 'The Three Layers of Archetypes in SlotWire',
+    data: {
+      title: 'The Three Layers of Archetypes in SlotWire',
+      slug: 'docs-archetypes-layers',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'three_layers',
+      badgeText: '02 · ARCHITECTURE',
+      description:
+        'SlotWire separates content archetypes into three composable layers so your CMS storage stays normalized, your Astro components stay semantic, and new pages scaffold atomically without empty voids.',
+      order: 20,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_canonical',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-canonical',
+    title: 'The 8 Canonical Collection Archetypes',
+    data: {
+      title: 'The 8 Canonical Collection Archetypes',
+      slug: 'docs-archetypes-canonical',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: '03 · CANONICAL DATA SHAPES',
+      description:
+        'Instead of inventing new CMS tables for every landing page, SlotWire standardizes 8 reusable collections that cover ~90% of real-world website layouts. Each collection ships out of the box in @slottd/pack-slotwire and maps cleanly to any headless CMS.',
+      order: 30,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_slots',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-slots',
+    title: 'Slot-Level Visual Archetypes (SLOT_ARCHETYPES)',
+    data: {
+      title: 'Slot-Level Visual Archetypes (SLOT_ARCHETYPES)',
+      slug: 'docs-archetypes-slots',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: '04 · COMPONENT SEMANTICS',
+      description:
+        'When you wrap an Astro region in <SlotWire archetype="..." />, the archetype prop declares the visual role of that slot. Assist Mode, Ghost Slots, Pre-Create Cloner, and CLI audits use this metadata to render contextual badges and actionable diagnostics.',
+      order: 40,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_blueprints',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-blueprints',
+    title: 'Page Archetypes & Deterministic Blueprints',
+    data: {
+      title: 'Page Archetypes & Deterministic Blueprints',
+      slug: 'docs-archetypes-blueprints',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'page_blueprints',
+      badgeText: '05 · DESIGN-FIRST SCAFFOLDING',
+      description:
+        'Declare reusable page templates (bento, narrative, standard) in slotwire.config.ts using s.page(), s.section(), s.singleton(), and s.author(). When an editor creates a new page, generateBlueprint() deterministically calculates every cascaded section, starter card, shared reference, and navigation menu link.',
+      order: 50,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_governance',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-governance',
+    title: 'The 90/10 Rule & Governance Guardrails',
+    data: {
+      title: 'The 90/10 Rule & Governance Guardrails',
+      slug: 'docs-archetypes-governance',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'governance',
+      badgeText: '06 · GOVERNANCE',
+      description:
+        'Archetypes only stay clean when teams resist the urge to bolt one-off site fields onto shared packs. Follow these four rules to keep multi-site CMS backends pristine while still supporting bespoke domain needs.',
+      order: 60,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_ai',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-ai',
+    title: 'Why Archetypes Accelerate AI Coding Agents',
+    data: {
+      title: 'Why Archetypes Accelerate AI Coding Agents',
+      slug: 'docs-archetypes-ai',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'ai_agents',
+      badgeText: '07 · AI-ASSISTED ENGINEERING',
+      description:
+        'Give coding agents a blank CMS schema and they will invent inconsistent tables on every prompt. Give them canonical archetypes and they scaffold new pages deterministically on the first pass.',
+      order: 70,
+      enabled: true,
+    },
+  },
+  {
+    id: 'sw_arch_sec_realworld',
+    site_id: 'slotwire.dev',
+    collection: 'page_sections',
+    slug: 'docs-archetypes-realworld',
+    title: 'Dogfooding in Practice: How slotwire.dev Uses Archetypes',
+    data: {
+      title: 'Dogfooding in Practice: How slotwire.dev Uses Archetypes',
+      slug: 'docs-archetypes-realworld',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'real_world',
+      badgeText: '08 · REAL-WORLD EXAMPLE',
+      description:
+        'Even this documentation page is powered by SlottD using canonical SlotWire archetypes — proving the 90/10 rule in production without inventing bespoke documentation tables.',
+      order: 80,
+      enabled: true,
+    },
+  },
+
+  // docs-archetypes: feature_cards (model_vs_design)
+  {
+    id: 'sw_arch_cmp_model_first',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-model-first',
+    title: 'Model-First (Traditional Headless)',
+    data: {
+      title: 'Model-First (Traditional Headless)',
+      slug: 'docs-archetypes-model-first',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'model_vs_design',
+      badgeText: 'ANTI-PATTERN',
+      summary: 'Starts in an abstract database schema builder and hopes the frontend stays aligned.',
+      content: `- Start in a blank CMS schema builder and invent bespoke tables per page
+- Create fragmented one-off models (about_hero_v2, home_tiles, tech_bullets)
+- Editors fill out disconnected database forms with zero visual feedback
+- New pages launch as unlinked "dark pages" or render empty voids`,
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_cmp_design_first',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-design-first',
+    title: 'Design-First Distillation (Astro + SlotWire)',
+    data: {
+      title: 'Design-First Distillation (Astro + SlotWire)',
+      slug: 'docs-archetypes-design-first',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'model_vs_design',
+      badgeText: 'SLOTWIRE WAY',
+      summary: 'Starts from your Astro visual layout and distills slots into standardized archetypes.',
+      content: `- Start in your Astro theme and identify repeating visual regions
+- Map 90% of regions to the 8 canonical collections (page_sections, feature_cards, gallery, etc.)
+- Wrap components in <SlotWire archetype="..." /> for instant staging Assist Mode
+- Auto-cascade starter sections, cards, and site_navigation links via s.page() blueprints`,
+      order: 20,
+    },
+  },
+
+  // docs-archetypes: feature_cards (three_layers)
+  {
+    id: 'sw_arch_layer_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-layer-1',
+    title: '1. Canonical Collection Archetypes',
+    data: {
+      title: '1. Canonical Collection Archetypes',
+      slug: 'docs-archetypes-layer-1',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'three_layers',
+      badgeText: 'CMS STORAGE LAYER',
+      summary: '8 normalized CMS collections with predictable composite keys (pageSlug + sectionKey, galleryKey, authorSlug) that eliminate ad-hoc table sprawl.',
+      content: 'pages · page_sections · feature_cards · gallery · endorsements · qa_items · site_navigation · authors',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_layer_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-layer-2',
+    title: '2. Slot-Level Visual Archetypes',
+    data: {
+      title: '2. Slot-Level Visual Archetypes',
+      slug: 'docs-archetypes-layer-2',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'three_layers',
+      badgeText: 'ASTRO COMPONENT LAYER',
+      summary: 'The SLOT_ARCHETYPES catalog passed to <SlotWire archetype="..." /> so staging overlays, Ghost Slots, and CLI audits understand each UI region’s semantic role.',
+      content: 'section · cards · hero · testimonials · faq · table · gallery · timeline · stats · cta · author · custom',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_arch_layer_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-layer-3',
+    title: '3. Page-Level Layout Archetypes & Blueprints',
+    data: {
+      title: '3. Page-Level Layout Archetypes & Blueprints',
+      slug: 'docs-archetypes-layer-3',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'three_layers',
+      badgeText: 'SCAFFOLDING LAYER',
+      summary: 'Design-first page templates declared with s.page() that combine cascade and reference strategies to scaffold complete pages and menu links atomically.',
+      content: 's.page() · s.section() · s.singleton() · s.author() · s.navigation() · generateBlueprint()',
+      order: 30,
+    },
+  },
+
+  // docs-archetypes: feature_cards (canonical_collections — all 8)
+  {
+    id: 'sw_arch_col_pages',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-pages',
+    title: 'pages',
+    data: {
+      title: 'pages',
+      slug: 'docs-archetypes-col-pages',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'slug',
+      icon: 'Master Page Container',
+      summary: 'Top-level route container holding layout template selection, SEO metadata, and optional narrative body.',
+      content:
+        'Fields: title, slug, badgeText, subtitle, description, content, authorSlug, heroImage, template, status. Decoupling rule: link contributor profiles via authorSlug — never pollute pages with person-specific fields.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_col_page_sections',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-page-sections',
+    title: 'page_sections',
+    data: {
+      title: 'page_sections',
+      slug: 'docs-archetypes-col-page-sections',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'pageSlug + sectionKey',
+      icon: 'Modular Layout Slots',
+      summary: 'Discrete page regions such as hero banners, section headers, feature intros, and promotional CTA blocks.',
+      content:
+        'Fields: title, slug, pageSlug, sectionKey, badgeText, badgeIcon, description, order, enabled, primaryCtaText, primaryCtaUrl, secondaryCtaText, secondaryCtaUrl.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_arch_col_feature_cards',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-feature-cards',
+    title: 'feature_cards',
+    data: {
+      title: 'feature_cards',
+      slug: 'docs-archetypes-col-feature-cards',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'pageSlug + sectionKey',
+      icon: 'Multi-Column Grids & Bento Tiles',
+      summary: 'Repeatable structured cards for 1-, 2-, 3-, or 4-column grids, bento layouts, proof strips, and comparison columns.',
+      content:
+        'Fields: title, slug, pageSlug, sectionKey, badgeText, icon, summary, content, colSpan (1 or 2), order, linkUrl, linkText.',
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_arch_col_gallery',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-gallery',
+    title: 'gallery',
+    data: {
+      title: 'gallery',
+      slug: 'docs-archetypes-col-gallery',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'galleryKey + pageSlug',
+      icon: 'Universal Media Arrays',
+      summary: 'Ordered image and visual showcase collections for carousels, portfolios, and product screenshots.',
+      content:
+        'Fields: title, slug, galleryKey, pageSlug, alt, imageUrl, caption, order. Media keys stay descriptive and human-readable in R2/CDN.',
+      order: 40,
+    },
+  },
+  {
+    id: 'sw_arch_col_endorsements',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-endorsements',
+    title: 'endorsements',
+    data: {
+      title: 'endorsements',
+      slug: 'docs-archetypes-col-endorsements',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'slug',
+      icon: 'Social Proof & Reviews',
+      summary: 'Shared partner endorsements, client reviews, press quotes, and awards referenced across multiple pages.',
+      content:
+        'Fields: title, slug, kind (partner_endorsement | client_review | press_quote | award), authorName, authorRole, companyOrOrg, authorUrl, quoteText, avatarUrl, rating, featured, order.',
+      order: 50,
+    },
+  },
+  {
+    id: 'sw_arch_col_qa_items',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-qa_items',
+    title: 'qa_items',
+    data: {
+      title: 'qa_items',
+      slug: 'docs-archetypes-col-qa_items',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'pageSlug + category',
+      icon: 'Structured Q&A & FAQs',
+      summary: 'Discrete question-and-answer pairs for accordion UIs, topic filtering, and automated Schema.org FAQPage SEO.',
+      content:
+        'Fields: question, slug, answer (Markdown), category, pageSlug, featured, order.',
+      order: 60,
+    },
+  },
+  {
+    id: 'sw_arch_col_site_navigation',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-site-navigation',
+    title: 'site_navigation',
+    data: {
+      title: 'site_navigation',
+      slug: 'docs-archetypes-col-site-navigation',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'menuKey + parentSlug',
+      icon: 'Hierarchical Menus',
+      summary: 'Structured navigation links for headers, dropdowns, and footers with automatic placement when scaffolding new pages.',
+      content:
+        'Fields: title, slug, link, menuKey (header_main | header_dropdown | footer_primary | footer_legal), parentSlug, order, enabled.',
+      order: 70,
+    },
+  },
+  {
+    id: 'sw_arch_col_authors',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-col-authors',
+    title: 'authors',
+    data: {
+      title: 'authors',
+      slug: 'docs-archetypes-col-authors',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'canonical_collections',
+      badgeText: 'slug',
+      icon: 'Profiles & Contributors',
+      summary: 'Normalized author, founder, and team member profiles shared across blog posts and About pages via authorSlug.',
+      content:
+        'Fields: title / name, slug, role, location, handle, email, about (concise byline), bio (standard), extendedBio (long-form), avatarUrl, websiteUrl, careerHighlights.',
+      order: 80,
+    },
+  },
+
+  // docs-archetypes: feature_cards (slot_archetypes — all 12 from SLOT_ARCHETYPES)
+  {
+    id: 'sw_arch_slot_section',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-section',
+    title: 'section',
+    data: {
+      title: 'section',
+      slug: 'docs-archetypes-slot-section',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Standard Container',
+      summary: 'Generic page section container (headers, intros, narrative bands).',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_slot_cards',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-cards',
+    title: 'cards',
+    data: {
+      title: 'cards',
+      slug: 'docs-archetypes-slot-cards',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Grid / Feature Bento',
+      summary: 'Multi-item card grid, feature tiles, proof strips, or comparison columns.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_arch_slot_hero',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-hero',
+    title: 'hero',
+    data: {
+      title: 'hero',
+      slug: 'docs-archetypes-slot-hero',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Banner / Split Headline',
+      summary: 'Top-of-page hero header with headline, badge, media, and primary/secondary CTAs.',
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_arch_slot_testimonials',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-testimonials',
+    title: 'testimonials',
+    data: {
+      title: 'testimonials',
+      slug: 'docs-archetypes-slot-testimonials',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Quotes / Endorsements',
+      summary: 'Client reviews, partner endorsements, press quotes, and social proof strips.',
+      order: 40,
+    },
+  },
+  {
+    id: 'sw_arch_slot_faq',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-faq',
+    title: 'faq',
+    data: {
+      title: 'faq',
+      slug: 'docs-archetypes-slot-faq',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Accordion / Q&A Items',
+      summary: 'Frequently asked questions and structured Schema.org FAQPage blocks.',
+      order: 50,
+    },
+  },
+  {
+    id: 'sw_arch_slot_table',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-table',
+    title: 'table',
+    data: {
+      title: 'table',
+      slug: 'docs-archetypes-slot-table',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Pricing / Comparison',
+      summary: 'Structured tabular data, feature matrices, or pricing tiers.',
+      order: 60,
+    },
+  },
+  {
+    id: 'sw_arch_slot_gallery',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-gallery',
+    title: 'gallery',
+    data: {
+      title: 'gallery',
+      slug: 'docs-archetypes-slot-gallery',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Media / Images',
+      summary: 'Ordered image gallery, lightbox grid, or visual portfolio showcase.',
+      order: 70,
+    },
+  },
+  {
+    id: 'sw_arch_slot_timeline',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-timeline',
+    title: 'timeline',
+    data: {
+      title: 'timeline',
+      slug: 'docs-archetypes-slot-timeline',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Milestones / Roadmap',
+      summary: 'Chronological timeline, changelog, or multi-step onboarding sequence.',
+      order: 80,
+    },
+  },
+  {
+    id: 'sw_arch_slot_stats',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-stats',
+    title: 'stats',
+    data: {
+      title: 'stats',
+      slug: 'docs-archetypes-slot-stats',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Counter / Metric Grid',
+      summary: 'Key performance indicators, benchmarks, and high-signal telemetry metrics.',
+      order: 90,
+    },
+  },
+  {
+    id: 'sw_arch_slot_cta',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-cta',
+    title: 'cta',
+    data: {
+      title: 'cta',
+      slug: 'docs-archetypes-slot-cta',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Call-to-Action Block',
+      summary: 'Promotional call-to-action band with headline, copy, and action links.',
+      order: 100,
+    },
+  },
+  {
+    id: 'sw_arch_slot_author',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-author',
+    title: 'author',
+    data: {
+      title: 'author',
+      slug: 'docs-archetypes-slot-author',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Author / Team / Profile',
+      summary: 'Contributor biography, founder profile, credentials, and career highlights.',
+      order: 110,
+    },
+  },
+  {
+    id: 'sw_arch_slot_custom',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-slot-custom',
+    title: 'custom',
+    data: {
+      title: 'custom',
+      slug: 'docs-archetypes-slot-custom',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'slot_archetypes',
+      badgeText: 'Bespoke / Site-Local',
+      summary: 'Explicit opt-in for the 10% of genuinely domain-specific components (e.g. code showcases, calculators).',
+      order: 120,
+    },
+  },
+
+  // docs-archetypes: feature_cards (blueprint_strategies)
+  {
+    id: 'sw_arch_strat_cascade',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-strat-cascade',
+    title: "strategy: 'cascade'",
+    data: {
+      title: "strategy: 'cascade'",
+      slug: 'docs-archetypes-strat-cascade',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'blueprint_strategies',
+      badgeText: 'AUTO-CREATE DRAFT RECORDS',
+      summary: 'Creates page-scoped child records in D1/CMS (e.g. page_sections + starter feature_cards) whenever a new page is scaffolded, preventing empty voids on first preview.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_strat_reference',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-strat-reference',
+    title: "strategy: 'reference' | 'reuse_shared'",
+    data: {
+      title: "strategy: 'reference' | 'reuse_shared'",
+      slug: 'docs-archetypes-strat-reference',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'blueprint_strategies',
+      badgeText: 'LINK SHARED COLLECTIONS',
+      summary: 'Links existing shared collections (like endorsements, authors, or site_settings) without duplicating records across pages.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_arch_strat_nav',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-strat-nav',
+    title: 'addToMenu: true (site_navigation)',
+    data: {
+      title: 'addToMenu: true (site_navigation)',
+      slug: 'docs-archetypes-strat-nav',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'blueprint_strategies',
+      badgeText: 'ZERO DARK PAGES',
+      summary: 'Optionally appends a draft site_navigation link (header_main, footer_primary, etc.) inside the same atomic blueprint so new pages are immediately reachable.',
+      order: 30,
+    },
+  },
+
+  // docs-archetypes: feature_cards (code_examples)
+  {
+    id: 'sw_arch_code_blueprint',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-code-blueprint',
+    title: 'slotwire.config.ts — Declaring a Page Archetype & Generating a Blueprint',
+    data: {
+      title: 'slotwire.config.ts — Declaring a Page Archetype & Generating a Blueprint',
+      slug: 'docs-archetypes-code-blueprint',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'code_examples',
+      badgeText: 'typescript',
+      icon: 'slotwire.config.ts',
+      summary: 'Define design-first page archetypes with s.page(), s.section(), s.singleton(), and s.author(), then generate deterministic scaffold bundles.',
+      content: `import { defineContract, s, generateBlueprint } from '@slotwire/core';
+
+export const contract = defineContract({
+  siteId: 'example.com',
+  cms: { provider: 'slottd', apiUrl: 'https://cms.example.com' },
+
+  navigation: s.navigation({
+    collection: 'site_navigation',
+    menus: ['header_main', 'header_dropdown', 'footer_primary'],
+  }),
+
+  archetypes: {
+    bento: s.page({
+      template: 'bento',
+      description: 'Hero + multi-column feature cards + shared endorsements',
+      slots: {
+        hero: s.section({
+          key: 'hero',
+          strategy: 'cascade',
+          defaultTitle: 'Launch Faster with Archetypes',
+        }),
+        features: s.section({
+          key: 'features',
+          strategy: 'cascade',
+          children: {
+            feature_cards: {
+              kind: 'collection',
+              collection: 'feature_cards',
+              defaultCount: 4,
+            },
+          },
+        }),
+        author: s.author({ strategy: 'reference' }),
+        social_proof: s.singleton('endorsements', { strategy: 'reference' }),
+      },
+    }),
+  },
+
+  slots: {
+    pages: s.collection('pages', {
+      title: s.string().max(150),
+      slug: s.slug(),
+      template: s.enum(['bento', 'narrative', 'standard']).optional(),
+      description: s.string().optional(),
+    }).previewRoute('/{slug}'),
+  },
+});
+
+// Deterministically compute all records to create & reuse for /solutions:
+const blueprint = generateBlueprint(contract, 'bento', {
+  targetSlug: 'solutions',
+  targetTitle: 'Solutions',
+  addToMenu: true,
+  menuKey: 'header_main',
+});
+// -> 1 pages + 1 site_navigation + 2 page_sections + 4 feature_cards (create)
+// -> 1 authors + 1 endorsements (reference)`,
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_code_astro',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-code-astro',
+    title: 'src/pages/[...slug].astro — Dynamic Template Switcher',
+    data: {
+      title: 'src/pages/[...slug].astro — Dynamic Template Switcher',
+      slug: 'docs-archetypes-code-astro',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'code_examples',
+      badgeText: 'astro',
+      icon: 'src/pages/[...slug].astro',
+      summary: 'Pair page archetypes with a single Astro catch-all route that dispatches each CMS page record to its canonical template.',
+      content: `---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BentoTemplate from '@/components/templates/BentoTemplate.astro';
+import NarrativeTemplate from '@/components/templates/NarrativeTemplate.astro';
+import StandardTemplate from '@/components/templates/StandardTemplate.astro';
+import { getPage } from '@/lib/cms';
+
+const pageSlug = Astro.params.slug || 'home';
+const page = await getPage(pageSlug);
+if (!page) return new Response(null, { status: 404 });
+
+const templates = {
+  bento: BentoTemplate,
+  narrative: NarrativeTemplate,
+  standard: StandardTemplate,
+} as const;
+
+const ActiveTemplate = templates[page.template as keyof typeof templates];
+if (!ActiveTemplate) {
+  throw new Error(\`[SlotWire] Unknown template "\${page.template}" for page "\${pageSlug}".\`);
+}
+---
+<BaseLayout title={page.title} description={page.description}>
+  <ActiveTemplate page={page} />
+</BaseLayout>`,
+      order: 20,
+    },
+  },
+
+  // docs-archetypes: feature_cards (governance)
+  {
+    id: 'sw_arch_gov_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-gov-1',
+    title: '1. Standard Packs Are Immutable',
+    data: {
+      title: '1. Standard Packs Are Immutable',
+      slug: 'docs-archetypes-gov-1',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'governance',
+      badgeText: 'ZERO POLLUTION',
+      summary: 'Never add site-specific fields (founderName, bookCoverUrl, pricingTierId) into shared canonical collections like pages, page_sections, or feature_cards.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_gov_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-gov-2',
+    title: '2. Pages Are Just Pages',
+    data: {
+      title: '2. Pages Are Just Pages',
+      slug: 'docs-archetypes-gov-2',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'governance',
+      badgeText: 'CLEAN SEPARATION',
+      summary: 'The pages collection owns routing, template selection, and SEO metadata only. Compose rich layouts by attaching page_sections, feature_cards, gallery, and authorSlug references.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_arch_gov_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-gov-3',
+    title: '3. The 90/10 Rule',
+    data: {
+      title: '3. The 90/10 Rule',
+      slug: 'docs-archetypes-gov-3',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'governance',
+      badgeText: 'STANDARD FIRST',
+      summary: 'Map ~90% of your UI to the 8 canonical collections. Reserve site-local custom collections strictly for the remaining ~10% of genuinely bespoke domain data (e.g. code_showcases, interactive calculators).',
+      order: 30,
+    },
+  },
+  {
+    id: 'sw_arch_gov_4',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-gov-4',
+    title: '4. The Upstream Promotion Gate',
+    data: {
+      title: '4. The Upstream Promotion Gate',
+      slug: 'docs-archetypes-gov-4',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'governance',
+      badgeText: 'SLOTWIRE -> SLOTTD',
+      summary: 'Before creating a custom collection, ask: would ~80% of sites or a recognized vertical benefit from this shape? If yes, standardize it upstream in @slotwire/core and your SlottD vertical pack instead of creating a one-off.',
+      order: 40,
+    },
+  },
+
+  // docs-archetypes: feature_cards (ai_agents)
+  {
+    id: 'sw_arch_ai_1',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-ai-1',
+    title: 'Zero Schema Guesswork',
+    data: {
+      title: 'Zero Schema Guesswork',
+      slug: 'docs-archetypes-ai-1',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'ai_agents',
+      badgeText: 'DETERMINISTIC',
+      summary: 'When an agent builds a new /services or /docs/archetypes page, it immediately reaches for page_sections and feature_cards keyed by pageSlug + sectionKey instead of inventing bespoke tables.',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_ai_2',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-ai-2',
+    title: 'Predictable Reverse Routing',
+    data: {
+      title: 'Predictable Reverse Routing',
+      slug: 'docs-archetypes-ai-2',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'ai_agents',
+      badgeText: '2-WAY CONTRACTS',
+      summary: 'Standardized slug and pageSlug keys let .previewRoute() map every CMS document back to its exact live Astro staging URL without brittle URL parsing.',
+      order: 20,
+    },
+  },
+  {
+    id: 'sw_arch_ai_3',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-ai-3',
+    title: 'Fail-Fast Build Verification',
+    data: {
+      title: 'Fail-Fast Build Verification',
+      slug: 'docs-archetypes-ai-3',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'ai_agents',
+      badgeText: 'CI GUARDRAIL',
+      summary: 'Running npx slotwire scan ./dist --strict catches any unregistered slot, broken archetype mapping, or missing CMS block before code ever ships.',
+      order: 30,
+    },
+  },
+
+  // docs-archetypes: feature_cards (real_world)
+  {
+    id: 'sw_arch_rw_canonical',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-rw-canonical',
+    title: '90% Canonical Archetypes on slotwire.dev',
+    data: {
+      title: '90% Canonical Archetypes on slotwire.dev',
+      slug: 'docs-archetypes-rw-canonical',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'real_world',
+      badgeText: 'REUSED AS-IS',
+      summary: 'Every hero, narrative header, feature grid, comparison strip, FAQ accordion, and this entire /docs/archetypes guide is stored in SlottD’s standard pages, page_sections, feature_cards, and qa_items collections.',
+      content: 'Zero custom doc tables · Queryable by pageSlug + sectionKey · Editable in-situ via <SlotWire />',
+      order: 10,
+    },
+  },
+  {
+    id: 'sw_arch_rw_custom',
+    site_id: 'slotwire.dev',
+    collection: 'feature_cards',
+    slug: 'docs-archetypes-rw-custom',
+    title: '10% Site-Local Bespoke Collections',
+    data: {
+      title: '10% Site-Local Bespoke Collections',
+      slug: 'docs-archetypes-rw-custom',
+      pageSlug: 'docs-archetypes',
+      sectionKey: 'real_world',
+      badgeText: 'ISOLATED DOMAIN',
+      summary: 'Only interactive tabbed code showcases (code_showcases) and global site metadata (site_settings) live in site-local collections — leaving the shared SlotWire pack 100% untouched.',
+      content: 'code_showcases (homepage interactive tabs) · site_settings (global site branding & links)',
+      order: 20,
     },
   },
 
