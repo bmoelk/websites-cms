@@ -39,7 +39,7 @@ const records: SeedRecord[] = [
       siteTitle: 'Heretic Phone',
       tagline: 'Rooted in self-determination, grounded in sovereignty.',
       defaultMetaDescription:
-        'A focused, bit-perfect audio phone operating environment running on de-Googled LineageOS. Calls, messages, maps, rides, and lossless music—without app stores, social media, feeds, or surveillance.',
+        'A de-Googled LineageOS audio focused phone with zero feeds and zero surveillance. Connect any AI agent to Heretic’s MCP server and build whatever app you want.',
       githubUrl: 'https://github.com/bmoelk/heretic',
       releasesUrl: 'https://github.com/bmoelk/heretic/releases',
       docsUrl: 'https://github.com/bmoelk/heretic/tree/main/docs',
@@ -51,17 +51,17 @@ const records: SeedRecord[] = [
     site_id: 'hereticphone.com',
     collection: 'pages',
     slug: 'home',
-    title: 'Heretic Phone — Minimalist Audio Phone OS',
+    title: 'Heretic Phone — Minimal Phone. Amazing Audio. Limitless Apps.',
     data: {
-      title: 'Heretic Phone — Minimalist Audio Phone OS',
+      title: 'Heretic Phone — Minimal Phone. Amazing Audio. Limitless Apps.',
       slug: 'home',
-      badgeText: 'MINIMALIST AUDIO PHONE OS',
+      badgeText: 'MINIMALIST AUDIO PHONE · AI-EXTENSIBLE VIA MCP',
       subtitle:
-        'A focused, bit-perfect audio operating environment running on de-Googled LineageOS.',
+        'A de-Googled LineageOS audio focused phone with zero feeds, and zero surveillance.',
       description:
-        'Calls, messages, maps, rides, and lossless music—without app stores, social media, feeds, or surveillance.',
+        'Your phone, your apps: connect any AI agent to Heretic’s MCP server and build whatever you need. No gatekeepers. No developer accounts. Build it, load it, use it.',
       content:
-        'Heretic is a minimalist, distraction-free, privacy-first Android operating environment tailored for bit-perfect audio fidelity, device lockdown, and intentional living.',
+        'Heretic is a minimalist, distraction-free, privacy-first Android operating environment focused on high-quality local audio, device lockdown, and personal AI-enabled app creation via MCP.',
       template: 'standard',
     },
   },
@@ -72,6 +72,14 @@ const records: SeedRecord[] = [
     slug: 'nav-preview',
     title: 'Why Heretic',
     data: { title: 'Why Heretic', slug: 'nav-preview', link: '#why-heretic', menuKey: 'header_main', order: 10, enabled: true },
+  },
+  {
+    id: 'hp_nav_build_apps',
+    site_id: 'hereticphone.com',
+    collection: 'site_navigation',
+    slug: 'nav-build-apps',
+    title: 'Build Apps',
+    data: { title: 'Build Apps', slug: 'nav-build-apps', link: '#build-apps', menuKey: 'header_main', order: 15, enabled: true },
   },
   {
     id: 'hp_nav_features',
@@ -122,21 +130,21 @@ const records: SeedRecord[] = [
     site_id: 'hereticphone.com',
     collection: 'page_sections',
     slug: 'home-hero',
-    title: 'A minimalist phone that respects your attention—and your ears.',
+    title: 'Minimal phone. Amazing audio. Limitless apps.',
     data: {
-      title: 'A minimalist phone that respects your attention—and your ears.',
+      title: 'Minimal phone. Amazing audio. Limitless apps.',
       slug: 'home-hero',
       pageSlug: 'home',
       sectionKey: 'hero',
-      badgeText: 'MINIMALIST AUDIO PHONE OS',
+      badgeText: 'MINIMALIST AUDIO PHONE · AI-EXTENSIBLE VIA MCP',
       description:
-        'A focused, bit-perfect audio operating environment running on de-Googled LineageOS. Calls, messages, maps, rides, and lossless music—without app stores, social media, feeds, or surveillance.',
+        'A de-Googled LineageOS audio focused phone with zero feeds, and zero surveillance. Your phone, your apps: connect any AI agent to Heretic’s MCP server and build whatever you need. No gatekeepers. No developer accounts. Build it, load it, use it.',
       order: 10,
       enabled: true,
       primaryCtaText: 'Get Heretic',
       primaryCtaUrl: '#install',
-      secondaryCtaText: 'Supported Phones & Carriers',
-      secondaryCtaUrl: '#devices',
+      secondaryCtaText: 'Build Your Own Apps',
+      secondaryCtaUrl: '#build-apps',
     },
   },
   {
@@ -158,19 +166,37 @@ const records: SeedRecord[] = [
     },
   },
   {
+    id: 'hp_sec_ai_apps',
+    site_id: 'hereticphone.com',
+    collection: 'page_sections',
+    slug: 'home-ai-apps',
+    title: 'Your phone, your apps.',
+    data: {
+      title: 'Your phone, your apps.',
+      slug: 'home-ai-apps',
+      pageSlug: 'home',
+      sectionKey: 'ai_apps',
+      badgeText: 'MAXIMALIST EMPOWERMENT · HERETIC MCP',
+      description:
+        'Hook up your favorite AI agent to the MCP server embedded in heretic-desktop and create custom, distraction-free apps tailored to your life. No App Store approval, no developer accounts, no gatekeepers—just build it, load it, use it.',
+      order: 18,
+      enabled: true,
+    },
+  },
+  {
     id: 'hp_sec_capabilities',
     site_id: 'hereticphone.com',
     collection: 'page_sections',
     slug: 'home-capabilities',
-    title: 'Built for music, essentials, and stillness.',
+    title: 'Built for music, essentials, and stillness—extensible on your terms.',
     data: {
-      title: 'Built for music, essentials, and stillness.',
+      title: 'Built for music, essentials, and stillness—extensible on your terms.',
       slug: 'home-capabilities',
       pageSlug: 'home',
       sectionKey: 'capabilities',
       badgeText: 'CORE CAPABILITIES',
       description:
-        'Every component is deliberately scoped: bit-perfect local audio, direct artist patronage, encrypted PARA notes, and essential daily utilities inside a reversible kiosk lockdown.',
+        'Every component is deliberately scoped: high-quality local audio, direct artist patronage, encrypted PARA notes, personal MCP apps, and essential daily utilities inside a reversible kiosk lockdown.',
       order: 20,
       enabled: true,
     },
@@ -251,6 +277,70 @@ const records: SeedRecord[] = [
   },
 
   // =========================================================================
+  // SITE 1: hereticphone.com — HERO HIGHLIGHTS (4 COMPACT STRIP CARDS)
+  // =========================================================================
+  {
+    id: 'hp_hero_hl_01',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'hero-essentials',
+    title: 'ESSENTIALS',
+    data: {
+      title: 'ESSENTIALS',
+      slug: 'hero-essentials',
+      pageSlug: 'home',
+      sectionKey: 'hero_highlights',
+      summary: 'Calls, texts, maps & rideshare',
+      order: 10,
+    },
+  },
+  {
+    id: 'hp_hero_hl_02',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'hero-mcp-server',
+    title: 'MCP SERVER',
+    data: {
+      title: 'MCP SERVER',
+      slug: 'hero-mcp-server',
+      pageSlug: 'home',
+      sectionKey: 'hero_highlights',
+      summary: 'Build any app with your AI agent',
+      order: 20,
+    },
+  },
+  {
+    id: 'hp_hero_hl_03',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'hero-flac-wav',
+    title: 'FLAC / WAV',
+    data: {
+      title: 'FLAC / WAV',
+      slug: 'hero-flac-wav',
+      pageSlug: 'home',
+      sectionKey: 'hero_highlights',
+      summary: 'Lossless local audio & USB-C DAC',
+      order: 30,
+    },
+  },
+  {
+    id: 'hp_hero_hl_04',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'hero-3-models',
+    title: '3 MODELS',
+    data: {
+      title: '3 MODELS',
+      slug: 'hero-3-models',
+      pageSlug: 'home',
+      sectionKey: 'hero_highlights',
+      summary: 'Tested LineageOS handsets',
+      order: 40,
+    },
+  },
+
+  // =========================================================================
   // SITE 1: hereticphone.com — WHY HERETIC (3 COMPELLING PILLARS)
   // =========================================================================
   {
@@ -312,6 +402,67 @@ const records: SeedRecord[] = [
   },
 
   // =========================================================================
+  // SITE 1: hereticphone.com — AI-ENABLED APP CREATION (MCP WORKFLOW PILLARS)
+  // =========================================================================
+  {
+    id: 'hp_ai_01',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'ai-zero-gatekeepers',
+    title: 'No App Store. No Developer Account.',
+    data: {
+      title: 'No App Store. No Developer Account.',
+      slug: 'ai-zero-gatekeepers',
+      pageSlug: 'home',
+      sectionKey: 'ai_apps',
+      badgeText: '01 · ZERO GATEKEEPERS',
+      summary:
+        'Skip $99/year developer fees, signing certificates, SDK bloat, and App Store review rejections.',
+      content:
+        'It is your hardware. If you want a custom utility on your phone, you do not ask a platform gatekeeper for permission—you just make it.',
+      order: 10,
+    },
+  },
+  {
+    id: 'hp_ai_02',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'ai-connect-any-agent',
+    title: 'Hook Up Your Favorite AI via MCP',
+    data: {
+      title: 'Hook Up Your Favorite AI via MCP',
+      slug: 'ai-connect-any-agent',
+      pageSlug: 'home',
+      sectionKey: 'ai_apps',
+      badgeText: '02 · EMBEDDED IN HERETIC-DESKTOP',
+      summary:
+        'Point Claude, Cursor, Antigravity, Codex, or any MCP-compatible agent at the local MCP server built right into heretic-desktop.',
+      content:
+        'Describe what you want in plain English, iterate with your agent, and push the finished app directly to your handset over USB.',
+      order: 20,
+    },
+  },
+  {
+    id: 'hp_ai_03',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'ai-built-for-stack',
+    title: 'Build It, Load It, Use It',
+    data: {
+      title: 'Build It, Load It, Use It',
+      slug: 'ai-built-for-stack',
+      pageSlug: 'home',
+      sectionKey: 'ai_apps',
+      badgeText: '03 · ZERO-BUILD WEB UI + RUST DAEMON',
+      summary:
+        'Heretic apps are pure HTML5, CSS, and vanilla ES modules backed by a local Rust daemon—the exact stack AI agents write fluently.',
+      content:
+        'Zero transpilation, zero framework churn, and instant offline execution inside the same calm obsidian interface as your core apps.',
+      order: 30,
+    },
+  },
+
+  // =========================================================================
   // SITE 1: hereticphone.com — CORE CAPABILITIES (BENTO GRID)
   // =========================================================================
   {
@@ -325,7 +476,7 @@ const records: SeedRecord[] = [
       slug: 'cap-herefi',
       pageSlug: 'home',
       sectionKey: 'capabilities',
-      badgeText: 'BIT-PERFECT AUDIO',
+      badgeText: 'LOSSLESS AUDIO & UX',
       icon: 'waveform',
       summary:
         'Local lossless playback (FLAC, WAV, ALAC, MP3) via patched OpenSL ES backend, native USB-C DAC hotplugging, and LDAC Bluetooth.',
@@ -399,6 +550,27 @@ const records: SeedRecord[] = [
     },
   },
   {
+    id: 'hp_cap_mcp_apps',
+    site_id: 'hereticphone.com',
+    collection: 'feature_cards',
+    slug: 'cap-mcp-apps',
+    title: 'Personal Apps via MCP',
+    data: {
+      title: 'Personal Apps via MCP',
+      slug: 'cap-mcp-apps',
+      pageSlug: 'home',
+      sectionKey: 'capabilities',
+      badgeText: 'AI-ENABLED EXTENSIBILITY',
+      icon: 'sparkles',
+      summary:
+        'Connect any MCP-compatible AI agent to heretic-desktop to build, load, and run bespoke personal apps directly inside Heretic.',
+      content:
+        'No App Store approval, no developer accounts, and no subscriptions—just fast, offline-capable tools built for an audience of one.',
+      colSpan: 2,
+      order: 45,
+    },
+  },
+  {
     id: 'hp_cap_kiosk',
     site_id: 'hereticphone.com',
     collection: 'feature_cards',
@@ -415,7 +587,7 @@ const records: SeedRecord[] = [
         'Operates as Android Device Owner in LockTaskMode with Play Store disabled—keeping the phone intentional, while reversible anytime via heretic kiosk off.',
       content:
         'You own the root of trust. Lock down distractions for calm daily use, and unlock or reprovision from your workstation whenever you choose.',
-      colSpan: 3,
+      colSpan: 1,
       order: 50,
     },
   },
@@ -436,7 +608,7 @@ const records: SeedRecord[] = [
       sectionKey: 'architecture',
       badgeText: 'LAYER 01 · HTML5 / CSS / ES MODULES',
       summary:
-        'Pure HTML5, CSS, and vanilla ES modules with zero framework bloat—delivering the smoked obsidian Classic Gold interface at 60fps.',
+        'Pure HTML5, CSS, and vanilla ES modules with zero build tools or framework bloat—making 60fps UIs and AI-generated personal apps effortless to author.',
       order: 10,
     },
   },
@@ -470,7 +642,7 @@ const records: SeedRecord[] = [
       sectionKey: 'architecture',
       badgeText: 'LAYER 03 · TOKIO / AXUM / RODIO / RUSB',
       summary:
-        'Local HTTP/WebSocket daemon managing SQLite queue & Paid Fairly state, patched OpenSL ES lossless audio (rodio/symphonia/cpal), and direct USB-C DAC access (rusb).',
+        'Local HTTP/WebSocket daemon managing SQLite queue & Paid Fairly state, lossless audio (rodio/symphonia/cpal), USB-C DAC access (rusb), and local APIs for custom MCP-deployed apps.',
       order: 30,
     },
   },
@@ -568,7 +740,7 @@ const records: SeedRecord[] = [
       pageSlug: 'home',
       sectionKey: 'distribution',
       badgeText: 'RECOMMENDED · MACOS / LINUX / WINDOWS',
-      summary: 'Guided native Tauri desktop app for checking connected phones, provisioning Heretic, managing kiosk lock, and loading music without touching the terminal.',
+      summary: 'Guided native Tauri desktop app with an embedded MCP server (127.0.0.1:4373/mcp) for provisioning Heretic, managing kiosk lock, loading music, and deploying AI-built personal apps.',
       linkUrl: 'https://github.com/bmoelk/heretic/releases',
       linkText: 'Download heretic-desktop ↗',
       order: 10,
