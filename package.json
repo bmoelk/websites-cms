@@ -5,7 +5,7 @@
   "description": "SlottD Edge-Native Multi-Site CMS with Git Versioning",
   "type": "module",
   "scripts": {
-    "dev": "npx tsx scripts/git-bridge.ts & npx wrangler dev --port 8787 --ip 127.0.0.1",
+    "dev": "npx tsx scripts/dev.ts",
     "bridge": "npx tsx scripts/git-bridge.ts",
     "deploy": "npx wrangler deploy",
     "deploy:prod": "npx wrangler deploy -c wrangler.overrides.toml",
