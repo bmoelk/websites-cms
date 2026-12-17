@@ -167,7 +167,7 @@ const records: SeedRecord[] = [
       sectionKey: 'quickstart',
       badgeText: 'ASTRO INTEGRATION WORKFLOW',
       description:
-        'Define your Zod contracts and content transformers in `slotwire.config.ts`, plug `astro-slotwire` into `astro.config.mjs`, wrap UI regions with `<SlotWire />`, and run `npx slotwire scan` in CI.',
+        'Define your Zod contracts and content transformers in `slotwire.config.ts`, plug `@slotwire/astro` into `astro.config.mjs`, wrap UI regions with `<SlotWire />`, and run `npx slotwire scan` in CI.',
       order: 50,
       enabled: true,
     },
@@ -950,7 +950,7 @@ export default defineContract({
       language: 'javascript',
       code: `import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
-import { slotwire } from 'astro-slotwire';
+import { slotwire } from '@slotwire/astro';
 import slotwireConfig from './slotwire.config.ts';
 
 const isStaging = process.env.ENVIRONMENT === 'staging';
@@ -986,7 +986,7 @@ export default defineConfig({
       codeTitle: 'src/pages/index.astro',
       language: 'astro',
       code: `---
-import SlotWire from 'astro-slotwire/SlotWire.astro';
+import SlotWire from '@slotwire/astro/SlotWire.astro';
 import { getFeatureCards } from '@/lib/cms';
 
 const cards = await getFeatureCards('home', 'features');
@@ -1032,11 +1032,12 @@ const cards = await getFeatureCards('home', 'features');
       description: 'Run @slotwire/cli in local dev or CI/CD to audit every page, slot, and transformer before shipping.',
       codeTitle: 'Terminal',
       language: 'bash',
-      code: `# Install SlotWire in your Astro project
-npm install @slotwire/core astro-slotwire
+      code: `# Install SlotWire from npm in your Astro project
+npm install @slotwire/core @slotwire/astro
+npm install -D @slotwire/cli
 
 # Run build-time schema & transformer contract audit
-npx slotwire scan
+npx slotwire scan ./dist --strict
 
 # Example output:
 # ✔ home_hero           (page_sections)  — valid (transformed + Zod passed)
@@ -2468,17 +2469,19 @@ if (!ActiveTemplate) {
       slug: 'edge-deploy',
       tabName: '1. Edge Deploy',
       badgeText: 'PRIMARY ONLINE WORKFLOW',
-      description: 'Clone, migrate D1, and deploy your zero-Docker micro-CMS to Cloudflare’s global edge.',
+      description: 'Scaffold a zero-Docker micro-CMS from npm, apply bundled D1 migrations, and deploy to Cloudflare’s global edge.',
       codeTitle: 'Terminal',
       language: 'bash',
-      code: `git clone https://github.com/bmoelk/slottD.git
-cd slottD && npm install
+      code: `# Scaffold a new SlottD CMS instance via npm
+npx @brainendeavor/slottd init my-cms
+cd my-cms && npm install
 
-# Apply additive D1 SQLite migrations
-npm run db:migrate:local
-npm run db:migrate:remote
+# Apply bundled D1 SQLite migrations & start local dev + Git Bridge
+npx slottd migrate --local
+npx slottd dev
 
 # Deploy to Cloudflare Workers with your private bindings
+npx slottd migrate --remote
 npm run deploy:prod`,
       order: 10,
     },
@@ -2535,7 +2538,7 @@ export async function getSections(siteId: string, preview = false) {
   slotwireContractCheck,
   mediaIntegrityCheck,
   type SlottdConfig,
-} from 'slottd';
+} from '@brainendeavor/slottd';
 
 export const config: SlottdConfig = {
   packs: [slotwirePack],
