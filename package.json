@@ -14,6 +14,7 @@
     "import:sonicjs": "npx tsx scripts/import-from-sonicjs.ts",
     "import:sonicjs:remote": "npx tsx scripts/import-from-sonicjs.ts --remote",
     "sync:git": "npx tsx scripts/sync-git.ts",
+    "sync:errors": "npx tsx scripts/sync-error-codes.ts",
     "sync:media": "npx tsx scripts/sync-media.ts",
     "sync:media:remote": "npx tsx scripts/sync-media.ts --remote",
     "export": "npx tsx scripts/sync-git.ts --export",
