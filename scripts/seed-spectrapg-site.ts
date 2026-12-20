@@ -75,7 +75,7 @@ const records: SeedRecord[] = [
       slug: 'home-hero',
       pageSlug: 'home',
       sectionKey: 'hero',
-      badgeText: '100% PGBOUNCER DROP-IN · ZERO APP CHANGES · BUILT IN RUST',
+      badgeText: '100% PGBOUNCER DROP-IN · ZERO-OVERHEAD WIRE TAP · BUILT IN RUST',
       description:
         'Point any ORM, driver, or psql session at SpectraPG for multiplexed transaction pooling, global prepared statement caching, zero-overhead wire diagnostics, and direct-to-pool PostgREST in one binary.',
       primaryCtaText: 'Quick Start & Config',
@@ -117,7 +117,7 @@ const records: SeedRecord[] = [
       sectionKey: 'capabilities',
       badgeText: 'CORE CAPABILITIES',
       description:
-        'Drop SpectraPG in front of PostgreSQL with zero application code changes and zero SQL comment tags—getting transaction pooling, global prepared statements, wire observability, and PostgREST in one lean Rust service.',
+        'Drop SpectraPG in front of PostgreSQL with zero application code changes for transaction pooling, global prepared statements, wire observability, and PostgREST—then opt into end-to-end trace correlation via set_config or cache-safe SQLCommenter.',
       order: 30,
       enabled: true,
     },
@@ -539,18 +539,18 @@ const records: SeedRecord[] = [
     site_id: 'spectrapg.dev',
     collection: 'feature_cards',
     slug: 'cap-spectra-correlation',
-    title: 'Progressive Causal Value Correlation',
+    title: 'Cache-Safe Causal Trace Correlation',
     data: {
-      title: 'Progressive Causal Value Correlation',
+      title: 'Cache-Safe Causal Trace Correlation',
       slug: 'cap-spectra-correlation',
       pageSlug: 'home',
       sectionKey: 'capabilities',
-      badgeText: 'ZERO SQL COMMENTS',
+      badgeText: 'GUC OR SQLCOMMENTER',
       icon: '06',
       summary:
-        '100% standalone by default. When paired with SpectraGQL or SpectraFlux, correlates GraphQL operations and Fluxcell sagas to exact PGv3 wire queries via scalar & FK fingerprinting.',
+        "100% standalone by default. Link PGv3 wire queries to upstream SpectraGQL traces using either transaction-local set_config('request.spectra.trace_id', $1, true) or standard SQLCommenter /* traceparent='...' */ tags.",
       content:
-        'Automatically chains returned DataRow foreign keys (e.g. customer_id) so downstream SQL queries link back to the originating trace with zero code instrumentation.',
+        'normalize_sql() strips /* ... */ before hashing SPECTRA_<hash> so SQLCommenter never busts the prepared statement cache; set_config(..., true) auto-clears on COMMIT/ROLLBACK. Automatic in SpectraFlux Fluxcells.',
       order: 60,
     },
   },
@@ -592,9 +592,9 @@ const records: SeedRecord[] = [
       badgeText: 'GRAPHQL -> SQL TRACING',
       icon: '02',
       summary:
-        'When paired with SpectraGQL, the gateway registers active GraphQL operations and scalar inputs with SpectraPG’s Admin API. SpectraPG automatically correlates wire-level SQL queries back to the exact GraphQL resolver and trace ID.',
+        "SpectraGQL injects W3C traceparent and x-spectra-request-id headers on upstream calls. Existing apps pass that trace ID into SpectraPG via transaction-local set_config('request.spectra.trace_id', $1, true) or a lightweight SQLCommenter wrapper.",
       content:
-        'Zero SQL comment pollution—prepared statement cache hit rates stay at 100%, and returned DataRow foreign keys chain multi-hop resolver queries into a single causal trace.',
+        'Both paths preserve 100% prepared statement cache hit rates—normalize_sql() strips /* ... */ before hashing SPECTRA_<hash>, and set_config(..., true) auto-clears cleanly on COMMIT/ROLLBACK.',
       linkText: 'Explore SpectraGQL ↗',
       linkUrl: 'https://spectragql.dev',
       order: 20,
@@ -614,9 +614,9 @@ const records: SeedRecord[] = [
       badgeText: 'FLUXCELL -> POOLED TX',
       icon: '03',
       summary:
-        'SpectraFlux runs high-density WebAssembly micro-workers that execute prepare_cached() statements inside PostgresTx. SpectraPG pools thousands of ephemeral worker checkouts onto compact physical PostgreSQL backends.',
+        'SpectraFlux runs high-density WebAssembly micro-workers that execute prepare_cached() statements inside PostgresTx—automatically binding request.spectra.trace_id on every pooled transaction with zero guest boilerplate.',
       content:
-        'Shared global prepared statements eliminate cold-parse penalties across worker pools, while causal correlation links asynchronous Fluxcell event sagas directly to their underlying SQL transactions.',
+        'Shared global prepared statements eliminate cold-parse penalties across worker pools, while automatic host-side trace binding links asynchronous Fluxcell sagas directly to their underlying SQL transactions.',
       linkText: 'Explore SpectraFlux ↗',
       linkUrl: 'https://spectraflux.dev',
       order: 30,
@@ -778,39 +778,45 @@ GET  /openapi.json HTTP/1.1`,
     site_id: 'spectrapg.dev',
     collection: 'code_showcases',
     slug: 'causal-correlation',
-    title: 'Zero-Touch Causal Value & FK Fingerprinting',
+    title: 'End-to-End Trace Propagation (GUC or SQLCommenter)',
     data: {
-      title: 'Zero-Touch Causal Value & FK Fingerprinting',
+      title: 'End-to-End Trace Propagation (GUC or SQLCommenter)',
       slug: 'causal-correlation',
       tabName: '4. Spectra Correlation',
       badgeText: 'STAGE 4 · OPTIONAL ECOSYSTEM',
       description:
-        'SpectraGQL or SpectraFlux registers active operation trace IDs and scalar values via the Admin API. SpectraPG links matching wire parameters and chained DataRow foreign keys automatically.',
-      codeTitle: 'POST /api/v1/correlate/operations',
-      language: 'json',
-      code: `{
-  "database": "app_primary",
-  "trace_id": "trace-abc-123",
-  "operation_name": "GetOrderDetails",
-  "service": "SpectraGQL",
-  "scalar_values": ["ord_991"]
-}
+        'Pull traceparent (or x-spectra-request-id) from incoming HTTP headers and propagate it to SpectraPG via either a transaction-local set_config bind or a zero-extra-round-trip SQLCommenter wrapper. SpectraFlux Fluxcells do this automatically.',
+      codeTitle: 'set_config (Rust / TS) & SQLCommenter (TS)',
+      language: 'typescript',
+      code: `// Option A: Transaction-local GUC — safe for transaction pooling (auto-cleared on COMMIT/ROLLBACK)
+// Rust (sqlx):
+sqlx::query("SELECT set_config('request.spectra.trace_id', $1, true)")
+    .bind(&trace_id) // from \`traceparent\` or \`x-spectra-request-id\`
+    .execute(&mut *tx)
+    .await?;
 
-// Automatic Wire Correlation Flow (Zero SQL Comments):
-// 1. spectrapg-observe decodes $1 = "ord_991" on SELECT * FROM orders WHERE id = $1
-// 2. Links query to GetOrderDetails (trace-abc-123)
-// 3. Extracts FK customer_id = "cust_777" from DataRow into causal value set
-// 4. Automatically links downstream SELECT * FROM customers WHERE id = $1 ("cust_777")`,
+// TypeScript (pg / Drizzle):
+await client.query("SELECT set_config('request.spectra.trace_id', $1, true)", [traceId]);
+
+// Option B: SQLCommenter — zero extra round-trip, 100% prepared-statement cache compatible
+// TypeScript (AsyncLocalStorage + pg / postgres.js):
+// 1. HTTP middleware: stash req.headers['traceparent'] ?? req.headers['x-spectra-request-id'] in traceStore
+// 2. DB query wrapper (~6 lines):
+const ctx = traceStore.getStore();
+const taggedSql = ctx?.traceparent
+  ? \`/* traceparent='\${ctx.traceparent}',operation='\${ctx.op ?? "upstream"}' */ \${sql}\`
+  : sql;
+return pool.query(taggedSql, params);`,
       callouts: JSON.stringify([
         {
-          title: 'Zero SQL Comment Pollution',
+          title: '100% Prepared Statement Cache Compatible',
           description:
-            'No /* traceparent=... */ comments needed—preserving 100% prepared statement cache hit rates across every client.',
+            'SpectraPG’s normalize_sql() strips /* ... */ before hashing SPECTRA_<hash>, so SQLCommenter tags never bust the global prepared statement cache; set_config(..., true) auto-clears on COMMIT/ROLLBACK.',
         },
         {
-          title: 'Chained Foreign-Key Propagation',
+          title: 'Automatic in SpectraFlux, Tiny Opt-In for Existing Apps',
           description:
-            'Returned FK values from the first DataRow automatically correlate multi-hop queries within the same GraphQL request or Fluxcell saga.',
+            'SpectraFlux Fluxcells bind trace context automatically on every PostgresTx; existing apps choose either 1-line set_config per transaction or a ~6-line SQLCommenter wrapper.',
         },
       ]),
       order: 40,
@@ -898,6 +904,22 @@ GET  /openapi.json HTTP/1.1`,
       answer:
         'spectrapg-rest runs inside the same Rust binary and executes compiled single-query json_agg / row_to_json SQL directly against spectrapg-pool—eliminating the extra localhost TCP hop and separate connection pool. It shares the live ArcSwap<CatalogSnapshot> for bidirectional foreign-key embedding, enforces JWT/RLS via SET LOCAL role, and serves auto-generated OpenAPI 3.1 specs out of the box.',
       order: 50,
+    },
+  },
+  {
+    id: 'spg_faq_6',
+    site_id: 'spectrapg.dev',
+    collection: 'faqs',
+    slug: 'faq-trace-code-changes',
+    title: 'Do I need to change application code for end-to-end DB observability?',
+    data: {
+      title: 'Do I need to change application code for end-to-end DB observability?',
+      slug: 'faq-trace-code-changes',
+      question: 'Do I need to change application code for end-to-end DB observability?',
+      category: 'Observability',
+      answer:
+        "No code changes are needed for connection pooling, global prepared statements, N+1/idle-in-tx/bloat/error SQL diagnostics, or PostgREST. For full end-to-end trace correlation into PostgreSQL, SpectraFlux Fluxcells bind trace context automatically; existing apps choose either (1) a 1-line transaction-local SELECT set_config('request.spectra.trace_id', $1, true) call (auto-cleared on COMMIT/ROLLBACK for safe transaction pooling), or (2) standard SQLCommenter /* traceparent='...' */ tags (zero extra round-trip, and SpectraPG's normalize_sql() strips /* ... */ before hashing SPECTRA_<hash> so prepared statement cache hit rates stay 100%).",
+      order: 60,
     },
   },
 ];

@@ -33,7 +33,7 @@ const stages = [
     callouts: JSON.stringify([
       {
         title: 'Authorization & Claims',
-        desc: 'Cryptographically verified via bounded L1 cache; claims injected into trace headers.',
+        desc: 'Cryptographically verified via bounded L1 cache; claims and traceparent / x-spectra-request-id headers propagated downstream.',
         color: 'sky',
       },
       {

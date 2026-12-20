@@ -380,7 +380,7 @@ const records: SeedRecord[] = [
       slug: 'bench-footprint',
       metricLabel: 'Causal Traceability',
       metricValue: 'UUIDv7',
-      subtext: 'Trace a single edge GraphQL mutation through async WASM Fluxcells all the way to Postgres wire queries.',
+      subtext: 'Trace a single edge GraphQL mutation through async WASM Fluxcells (automatic) or existing services (set_config / SQLCommenter) all the way to Postgres wire queries.',
       order: 20,
     },
   },
@@ -449,7 +449,7 @@ const records: SeedRecord[] = [
       category: 'opensource',
       badgeText: 'Async WASM Worker Chassis · :3001',
       description:
-        'High-density WebAssembly execution chassis running isolated async Fluxcells with sub-millisecond cold starts, monotonic HLC causal guards, and durable steps to drive reliable eventual consistency without container sprawl.',
+        'High-density WebAssembly execution chassis running isolated async Fluxcells with sub-millisecond cold starts, monotonic HLC causal guards, durable steps, and automatic trace propagation on pooled PostgreSQL transactions.',
       destinationUrl: 'https://spectraflux.dev',
       githubUrl: 'https://github.com/brainendeavor/SpectraFlux',
       stage: 'Live',
@@ -468,7 +468,7 @@ const records: SeedRecord[] = [
       category: 'opensource',
       badgeText: 'PGv3 Pooler, Observability & PostgREST · :6433',
       description:
-        '100% PgBouncer-compatible PostgreSQL wire pooler with global prepared statement caching, zero-overhead wire observability, N+1 burst detection, and direct-to-pool PostgREST—drop in with zero app changes.',
+        '100% PgBouncer-compatible PostgreSQL wire pooler with global prepared statement caching, zero-overhead wire observability, N+1 burst detection, and direct-to-pool PostgREST—drop in with zero app changes for pooling, wire diagnostics, and PostgREST.',
       destinationUrl: 'https://spectrapg.dev',
       githubUrl: 'https://github.com/brainendeavor/SpectraPG',
       stage: 'Live',
@@ -859,7 +859,8 @@ const records: SeedRecord[] = [
       sectionKey: 'synergies',
       badgeText: 'CAUSAL_TRACES · GQL + FLUX OR PG',
       summary: 'Correlate a single edge UUIDv7 command receipt in SpectraGQL through Fluxcell WASM execution all the way to PostgreSQL wire queries in SpectraPG.',
-      content: 'Debug latency spikes and N+1 bursts across service boundaries without stitching together separate tracing backends.',
+      content:
+        "Automatic for SpectraFlux Fluxcells; existing services opt in via pool-safe set_config('request.spectra.trace_id', $1, true) or cache-safe SQLCommenter tags (normalize_sql() strips /* ... */ before hashing).",
       order: 20,
     },
   },
@@ -1141,6 +1142,22 @@ token_env = "SPECTRA_PG_ADMIN_TOKEN"`,
       answer:
         'Following the Embedded UI Quarantine convention, you set [admin] enable_ui = false on each underlying service. That causes HTML dashboard routes (/admin, /dashboard, /ui) to return 404 JSON while keeping all control-plane JSON APIs and /admin/api/v1/status active for SpectraConsole.',
       order: 50,
+    },
+  },
+  {
+    id: 'fs_faq_6',
+    site_id: 'fullspectra.io',
+    collection: 'faqs',
+    slug: 'faq-db-observability-changes',
+    title: 'Does end-to-end observability through PostgreSQL require code changes in existing apps?',
+    data: {
+      title: 'Does end-to-end observability through PostgreSQL require code changes in existing apps?',
+      slug: 'faq-db-observability-changes',
+      question: 'Does end-to-end observability through PostgreSQL require code changes in existing apps?',
+      category: 'Observability',
+      answer:
+        "Standalone SpectraPG pooling, wire diagnostics (N+1 bursts, idle-in-tx, error SQL reconstruction), and PostgREST require zero code changes. For full edge-to-DB trace correlation, SpectraFlux Fluxcells propagate trace context automatically; existing apps choose either a 1-line transaction-local SELECT set_config('request.spectra.trace_id', $1, true) bind (auto-cleared on COMMIT/ROLLBACK) or zero-round-trip SQLCommenter /* traceparent='...' */ tags (100% prepared-statement cache compatible because SpectraPG's normalize_sql() strips /* ... */ before hashing).",
+      order: 60,
     },
   },
 ];
