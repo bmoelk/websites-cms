@@ -1,6 +1,7 @@
 import { 
   slotwirePack, 
   blogPack, 
+  docsPack,
   runCheckPipeline,
   slotwireContractCheck, 
   mediaIntegrityCheck,
@@ -34,6 +35,7 @@ export const config: SlottdConfig = {
   packs: [
     slotwirePack, // pages, page_sections, feature_cards, gallery, endorsements, qa_items, site_navigation
     blogPack,     // blog_posts, authors
+    docsPack,     // error_codes
   ],
 
   // 2. Site-Specific Collections
