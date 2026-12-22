@@ -814,7 +814,7 @@ token_env = "SPECTRA_PG_ADMIN_TOKEN"`,
       question: 'How do I troubleshoot target connection or token mismatches?',
       category: 'Operations',
       answer:
-        'SpectraConsole emits structured diagnostic error codes (such as SC-CFG-0001 for missing target tokens and SC-CFG-0002 for mismatched tokens) documented in the Spectra Error Code Catalog at spectragql.dev/docs/errors—making troubleshooting fast for both human operators and AI coding agents.',
+        'SpectraConsole emits structured diagnostic error codes (such as SC-CFG-0001 for missing target tokens and SC-CFG-0002 for mismatched tokens) documented in the Spectra Error Code Catalog at spectraconsole.dev/docs/errors (and consolidated across all services at fullspectra.io/docs/errors)—making troubleshooting fast for both human operators and AI coding agents.',
       order: 50,
     },
   },
